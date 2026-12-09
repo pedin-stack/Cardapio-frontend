@@ -52,7 +52,7 @@ export function ChipsCategorias({ categorias, selecionada, onSelecionar, visivel
                 {ativa && (
                   <motion.span
                     layoutId="chip-ativo"
-                    className="absolute inset-0 rounded-full gradiente-destaque"
+                    className="absolute inset-0 rounded-full bg-(--destaque)"
                     transition={{ type: "spring", stiffness: 420, damping: 34 }}
                   />
                 )}

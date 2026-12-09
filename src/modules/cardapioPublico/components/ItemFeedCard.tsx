@@ -105,7 +105,7 @@ export const ItemFeedCard = forwardRef<HTMLElement, ItemFeedCardProps>(function 
             transition={{ duration: 0.9, times: [0, 0.3, 0.7, 1], ease: "easeOut" }}
             onAnimationComplete={() => setCoracao(0)}
           >
-            <HeartIcon size={120} weight="fill" className="text-(--destaque) drop-shadow-[0_0_40px_color-mix(in_srgb,var(--destaque)_80%,transparent)]" aria-hidden />
+            <HeartIcon size={120} weight="fill" className="text-(--destaque)" aria-hidden />
           </motion.div>
         )}
       </AnimatePresence>
@@ -182,7 +182,7 @@ export const ItemFeedCard = forwardRef<HTMLElement, ItemFeedCardProps>(function 
           <h2 className="font-display text-[1.75rem] leading-tight font-semibold text-balance drop-shadow-lg">{item.nome}</h2>
           {item.descricao && <p className="mt-1.5 line-clamp-2 text-sm text-white/80">{item.descricao}</p>}
           <div className="mt-3 flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center gap-2 rounded-full gradiente-destaque px-4 py-1.5 text-base font-semibold text-(--sobre-destaque) shadow-[0_8px_30px_-6px_color-mix(in_srgb,var(--destaque)_70%,transparent)]">
+            <span className="inline-flex items-center gap-2 rounded-full bg-(--destaque) px-4 py-1.5 text-base font-semibold text-(--sobre-destaque)">
               {formatarMoeda(item.valor)}
             </span>
             <MediaEstrelas media={item.avaliacaoMedia} total={item.avaliacoes} className="drop-shadow-md" />

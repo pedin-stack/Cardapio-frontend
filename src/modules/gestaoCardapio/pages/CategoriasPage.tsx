@@ -78,14 +78,14 @@ export default function CategoriasPage() {
           maxLength={60}
           placeholder="Nova categoria (ex.: Sobremesas)"
           aria-label="Nova categoria"
-          className="min-w-0 flex-1 rounded-full bg-(--bg-elevado) px-5 py-3 ring-1 ring-(--borda) outline-none focus:ring-2 focus:ring-(--destaque)/70"
+          className="min-w-0 flex-1 rounded-xl bg-(--bg-elevado) px-5 py-3 ring-1 ring-(--borda) outline-none focus:ring-2 focus:ring-(--principal-forte)"
         />
         <motion.button
           type="submit"
           whileTap={{ scale: 0.9 }}
           disabled={!nova.trim() || criar.isPending}
           aria-label="Adicionar categoria"
-          className="grid size-12 shrink-0 place-items-center rounded-full gradiente-destaque text-(--sobre-destaque) disabled:opacity-40"
+          className="grid size-12 shrink-0 place-items-center rounded-xl bg-(--destaque) hover:bg-(--destaque-2) text-(--sobre-destaque) disabled:opacity-40"
         >
           <PlusIcon size={20} weight="bold" aria-hidden />
         </motion.button>
@@ -121,7 +121,7 @@ export default function CategoriasPage() {
                     onBlur={salvarNome}
                     maxLength={60}
                     aria-label="Nome da categoria"
-                    className="min-w-0 flex-1 rounded-xl bg-(--superficie-forte) px-3 py-2 outline-none focus:ring-2 focus:ring-(--destaque)/70"
+                    className="min-w-0 flex-1 rounded-xl bg-(--superficie-forte) px-3 py-2 outline-none focus:ring-2 focus:ring-(--principal-forte)"
                   />
                 ) : (
                   <span className="min-w-0 flex-1 truncate px-1 font-medium">{categoria.nome}</span>

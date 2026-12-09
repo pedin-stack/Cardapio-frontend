@@ -76,7 +76,7 @@ export default function ItensPage() {
           icone={<TagIcon size={44} weight="duotone" aria-hidden />}
           titulo="Nenhum item nessas categorias"
           acao={
-            <button type="button" onClick={() => filtrar([])} className="rounded-full vidro-claro px-5 py-2 text-sm font-medium transition hover:bg-(--superficie-max)">
+            <button type="button" onClick={() => filtrar([])} className="rounded-xl vidro-claro px-5 py-2 text-sm font-medium transition hover:bg-(--superficie-max)">
               Ver todos os itens
             </button>
           }
@@ -87,7 +87,7 @@ export default function ItensPage() {
           titulo="Seu cardápio está vazio"
           descricao="Cadastre o primeiro prato com fotos e um vídeo curto."
           acao={
-            <Link href="/painel/itens/novo" className="inline-flex items-center gap-2 rounded-full gradiente-destaque px-5 py-2.5 text-sm font-semibold text-(--sobre-destaque)">
+            <Link href="/painel/itens/novo" className="inline-flex items-center gap-2 rounded-xl bg-(--destaque) hover:bg-(--destaque-2) px-5 py-2.5 text-sm font-semibold text-(--sobre-destaque)">
               <PlusIcon size={16} weight="bold" aria-hidden /> Novo item
             </Link>
           }
@@ -105,7 +105,7 @@ export default function ItensPage() {
               >
                 <Link
                   href={`/painel/itens/${item.id}`}
-                  className="group flex min-w-0 gap-3 rounded-3xl bg-(--bg-elevado) p-2.5 ring-1 ring-(--borda) transition hover:ring-(--principal)/60"
+                  className="group flex min-w-0 gap-3 rounded-2xl bg-(--bg-elevado) p-2.5 ring-1 ring-(--borda) transition hover:ring-(--principal)/60"
                 >
                   <div className="relative size-20 shrink-0 overflow-hidden rounded-2xl bg-(--superficie)">
                     {capa ? (
@@ -146,7 +146,7 @@ export default function ItensPage() {
         <Link
           href="/painel/itens/novo"
           aria-label="Novo item"
-          className="grid size-14 place-items-center rounded-full gradiente-destaque text-(--sobre-destaque) sombra-destaque transition active:scale-90"
+          className="grid size-14 place-items-center rounded-full bg-(--destaque) text-(--sobre-destaque) shadow-(--elevacao-2) transition active:scale-90"
         >
           <PlusIcon size={26} weight="bold" aria-hidden />
         </Link>

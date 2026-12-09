@@ -57,7 +57,7 @@ export function CampoCor({ cor, onChange, erro }: CampoCorProps) {
           <button
             type="button"
             onClick={() => onChange(null)}
-            className="flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium text-(--texto-suave) ring-1 ring-(--borda-forte) transition hover:text-(--texto)"
+            className="flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-medium text-(--texto-suave) ring-1 ring-(--borda-forte) transition hover:text-(--texto)"
           >
             <ArrowCounterClockwiseIcon size={14} aria-hidden />
             Padrão
@@ -70,7 +70,7 @@ export function CampoCor({ cor, onChange, erro }: CampoCorProps) {
         <span
           className="rounded-full px-4 py-1.5 text-sm font-semibold"
           style={{
-            backgroundImage: `linear-gradient(135deg, ${efetiva}, color-mix(in oklab, ${efetiva} 62%, white))`,
+            backgroundColor: efetiva,
             color: corDoTextoSobre(efetiva),
           }}
         >

@@ -21,11 +21,10 @@ type HeroRestauranteProps = {
 };
 
 const entrada = {
-  oculto: { opacity: 0, y: 28, filter: "blur(8px)" },
+  oculto: { opacity: 0, y: 12 },
   visivel: (i: number) => ({
     opacity: 1,
     y: 0,
-    filter: "blur(0px)",
     transition: { delay: 0.15 + i * 0.12, duration: 0.8, ease: [0.22, 1, 0.36, 1] as const },
   }),
 };
@@ -51,7 +50,7 @@ export function HeroRestaurante({ restaurante, capaReserva, videoAtivo, containe
         ) : capa ? (
           <Image src={capa} alt="" fill priority sizes="(max-width: 480px) 100vw, 480px" className="object-cover" />
         ) : (
-          <div className="size-full bg-[radial-gradient(circle_at_20%_20%,color-mix(in_srgb,var(--destaque)_55%,transparent),transparent_55%),radial-gradient(circle_at_80%_70%,color-mix(in_srgb,var(--destaque-2)_40%,transparent),transparent_50%),var(--fundo-sem-capa)]" />
+          <div className="size-full bg-(--fundo-sem-capa)" />
         )}
       </motion.div>
       <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/30 to-(--bg)" />
@@ -64,9 +63,9 @@ export function HeroRestaurante({ restaurante, capaReserva, videoAtivo, containe
             variants={entrada}
             initial="oculto"
             animate="visivel"
-            className="relative size-24 overflow-hidden rounded-[1.75rem] vidro-claro p-1.5 shadow-2xl"
+            className="relative size-24 overflow-hidden rounded-2xl bg-(--bg-elevado) p-1 shadow-(--elevacao-2)"
           >
-            <div className="relative size-full overflow-hidden rounded-[1.4rem]">
+            <div className="relative size-full overflow-hidden rounded-xl">
               <Image src={restaurante.logoUrl} alt={`Logo de ${restaurante.nome}`} fill sizes="96px" className="object-cover" />
             </div>
           </motion.div>
@@ -82,7 +81,7 @@ export function HeroRestaurante({ restaurante, capaReserva, videoAtivo, containe
           variants={entrada}
           initial="oculto"
           animate="visivel"
-          className="font-display text-5xl leading-[1.05] font-bold tracking-tight texto-gradiente text-balance"
+          className="font-display text-5xl leading-[1.05] font-bold tracking-tight text-balance"
         >
           {restaurante.nome}
         </motion.h1>
