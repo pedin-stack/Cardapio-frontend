@@ -42,17 +42,17 @@ export default function MetricasPage() {
   return (
     <PainelShell titulo="Métricas" abas={ABAS_GESTAO}>
       <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex gap-1 rounded-full bg-(--superficie) p-1 ring-1 ring-(--borda)" role="group" aria-label="Período">
+        <div className="flex gap-1 rounded-xl bg-(--superficie) p-1 ring-1 ring-(--borda)" role="group" aria-label="Período">
           {PERIODOS.map((periodo) => (
             <button
               key={periodo.dias}
               type="button"
               onClick={() => setDias(periodo.dias)}
               aria-pressed={dias === periodo.dias}
-              className={`relative flex-1 rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${dias === periodo.dias ? "text-(--texto)" : "text-(--texto-suave)"}`}
+              className={`relative flex-1 whitespace-nowrap rounded-lg px-4 py-1.5 text-sm font-medium transition-colors ${dias === periodo.dias ? "text-(--texto)" : "text-(--texto-suave)"}`}
             >
               {dias === periodo.dias && (
-                <motion.span layoutId="periodo-ativo" className="absolute inset-0 rounded-full bg-(--bg-elevado) ring-1 ring-(--borda-forte)" />
+                <motion.span layoutId="periodo-ativo" className="absolute inset-0 rounded-lg bg-(--bg-elevado) shadow-(--elevacao-1)" />
               )}
               <span className="relative">{periodo.rotulo}</span>
             </button>
@@ -123,7 +123,7 @@ function Tile({ indice, icone, rotulo, valor }: { indice: number; icone: ReactNo
       variants={surgirMetrica}
       initial="oculto"
       animate="visivel"
-      className="flex flex-col gap-2 rounded-3xl bg-(--bg-elevado) p-4 ring-1 ring-(--borda)"
+      className="flex flex-col gap-2 rounded-2xl bg-(--bg-elevado) p-4 ring-1 ring-(--borda)"
     >
       <span className="text-lg text-(--principal-forte)">{icone}</span>
       <span className="text-xs text-(--texto-suave)">{rotulo}</span>

@@ -166,8 +166,8 @@ export default function CardapioPublicoPage() {
         {cardapio.restaurante.descricao && <meta name="description" content={cardapio.restaurante.descricao} />}
       </Head>
 
-      <div className="min-h-svh bg-[radial-gradient(circle_at_50%_0%,color-mix(in_srgb,var(--destaque)_12%,transparent),transparent_60%)]">
-        <div className="relative mx-auto max-w-[480px] md:shadow-[0_0_120px_-20px_color-mix(in_srgb,var(--destaque)_25%,transparent)]">
+      <div className="min-h-svh">
+        <div className="relative mx-auto max-w-[480px] md:border-x md:border-(--borda)">
           {/* Cabeçalho e, logo abaixo dele, a barra de categorias do feed (a lista tem a própria, que gruda ao rolar). */}
           <div className="pointer-events-none fixed inset-x-0 top-0 z-20 mx-auto max-w-[480px]">
             <CabecalhoCardapio restaurante={cardapio.restaurante} modo={modo} onAlternarModo={() => setModo((m) => (m === "feed" ? "lista" : "feed"))} />

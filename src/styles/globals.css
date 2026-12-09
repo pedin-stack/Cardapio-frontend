@@ -3,7 +3,11 @@
 /*
  * Tokens do MenuClip. Claro (branco gelo) na landing e nos painéis; escuro grafite só no cardápio público, que
  * marca a árvore com `.tema-escuro` (_app) — o :has() leva os tokens ao <html>, toasts e seleção sem JS.
- * Consumo: sintaxe v4 `bg-(--bg)`, `text-(--texto-suave)`, `border-(--borda)`.
+ * Consumo: sintaxe v4 `bg-(--bg)`, `text-(--texto-suave)`, `border-(--borda)`, `shadow-(--elevacao-1)`.
+ *
+ * DECISÃO: visual de app nativo sóbrio — superfícies chapadas, cor de marca sólida, um só sistema de sombra
+ * (`--elevacao-*`), cantos de 12 a 16 px nos blocos e pílula só em controle pequeno (alternativa descartada:
+ * vidro fosco, gradientes e brilhos coloridos, que davam ao produto cara de modelo genérico).
  */
 :root {
   /* Paleta da marca: fixa, nunca sobrescrita (logo, selos). */
@@ -28,22 +32,24 @@
   --texto-suave: rgb(23 37 43 / 0.78);
   --texto-fraco: rgb(23 37 43 / 0.65);
   --destaque: var(--mc-laranja);
-  --destaque-2: #e8560f;
+  /* Estado pressionado/hover do destaque: mais escuro no claro (sem descer de 4.5:1 com o texto grafite), mais claro no escuro. */
+  --destaque-2: #ee5c16;
   --destaque-suave: rgb(255 107 36 / 0.14);
-  /* Texto sobre o destaque. O cardápio troca os quatro pela cor do restaurante (src/utils/cor.ts). */
-  --sobre-destaque: #fff;
+  /* Texto sobre o destaque: grafite, porque o branco sobre o laranja fica em 2.85:1. O cardápio troca os quatro pela cor do restaurante (src/utils/cor.ts). */
+  --sobre-destaque: var(--mc-grafite);
   /* Turquesa: preenchimentos; o "forte" é para texto e ícone pequeno sobre o claro (≥ 4.5:1 no gelo e na menta). */
   --principal: var(--mc-turquesa);
   --principal-forte: #00727a;
-  --vidro: rgb(255 255 255 / 0.72);
-  /* Fim do texto-gradiente: grafite → laranja passa por marrom, então no claro termina no turquesa. */
-  --fim-gradiente: var(--principal-forte);
-  --vidro-claro: rgb(23 37 43 / 0.06);
-  --sombra: rgb(23 37 43 / 0.18);
+  /* No claro não há mídia atrás das superfícies: o "vidro" é sólido e sem desfoque. */
+  --vidro: var(--bg-elevado);
+  --vidro-claro: var(--bg-elevado);
+  --vidro-filtro: none;
+  --elevacao-1: 0 1px 2px rgb(23 37 43 / 0.06), 0 2px 8px rgb(23 37 43 / 0.06);
+  --elevacao-2: 0 4px 12px rgb(23 37 43 / 0.08), 0 16px 32px rgb(23 37 43 / 0.12);
   --sucesso: #047857;
   --perigo: #c8243c;
   --aviso: #95600a;
-  --raio: 1.25rem;
+  --raio: 1rem;
   color-scheme: light;
 }
 
@@ -60,21 +66,24 @@
   --texto-fraco: rgb(245 245 245 / 0.42);
   --destaque-2: #ffa36b;
   --principal-forte: var(--mc-turquesa);
-  --vidro: rgb(12 24 29 / 0.55);
-  --fim-gradiente: var(--destaque-2);
-  --vidro-claro: rgb(255 255 255 / 0.08);
-  --sombra: rgb(0 0 0 / 0.8);
+  /* Sobre foto e vídeo o material translúcido com desfoque é o que deixa ler o que está por cima. */
+  --vidro: rgb(10 21 25 / 0.78);
+  --vidro-claro: rgb(255 255 255 / 0.1);
+  --vidro-filtro: blur(20px);
+  --elevacao-1: 0 1px 2px rgb(0 0 0 / 0.4), 0 2px 8px rgb(0 0 0 / 0.3);
+  --elevacao-2: 0 4px 12px rgb(0 0 0 / 0.4), 0 16px 40px rgb(0 0 0 / 0.5);
   --sucesso: #3ddc97;
   --perigo: #ff5470;
   --aviso: #ffc861;
   color-scheme: dark;
 }
 
-/* `inline`: o utilitário recebe o var() literal e resolve no elemento — as variáveis do next/font vivem na div
-   raiz do _app, não no :root (sem inline o var() quebrava no :root e a fonte caía para a do sistema). */
+/* `inline`: o utilitário recebe o var() literal e resolve no elemento — a variável do next/font vive na div
+   raiz do _app, não no :root (sem inline o var() quebrava no :root e a fonte caía para a do sistema).
+   Texto corrido na fonte do sistema (SF, Roboto, Segoe), como um app nativo; a Fredoka fica nos títulos. */
 @theme inline {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-fredoka), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-fredoka), ui-sans-serif, system-ui, sans-serif;
   --ease-mola: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -98,34 +107,34 @@ body {
   color: var(--sobre-destaque);
 }
 
-/* Vidro fosco: superfícies sobre mídia (chips, barras, sheets). */
+/* Superfícies do navegador na paleta. Na camada base para que os utilitários (`outline-none`, `ring-*`) ganhem. */
+@layer base {
+  html {
+    accent-color: var(--principal-forte);
+    caret-color: var(--principal-forte);
+    scrollbar-color: var(--borda-forte) transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--principal-forte);
+    outline-offset: 2px;
+  }
+}
+
+/* Material das superfícies sobre mídia (chips, barras, botões sobre vídeo). Os tokens decidem: sólido no claro,
+   translúcido com desfoque no escuro. */
 @utility vidro {
   background: var(--vidro);
-  backdrop-filter: blur(22px) saturate(160%);
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: var(--vidro-filtro);
+  -webkit-backdrop-filter: var(--vidro-filtro);
   border: 1px solid var(--borda);
 }
 
 @utility vidro-claro {
   background: var(--vidro-claro);
-  backdrop-filter: blur(18px) saturate(180%);
-  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: var(--vidro-filtro);
+  -webkit-backdrop-filter: var(--vidro-filtro);
   border: 1px solid var(--borda-forte);
-}
-
-@utility gradiente-destaque {
-  background-image: linear-gradient(135deg, var(--destaque), var(--destaque-2));
-}
-
-@utility texto-gradiente {
-  background-image: linear-gradient(135deg, var(--texto) 30%, var(--fim-gradiente));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-@utility sombra-destaque {
-  box-shadow: 0 10px 30px -10px color-mix(in srgb, var(--destaque) 70%, transparent);
 }
 
 @utility sem-scrollbar {
@@ -154,12 +163,11 @@ body {
   }
 }
 
-/* Toasts de vidro no tema da página. */
+/* Toasts sólidos no tema da página, com a mesma elevação das folhas. */
 .Toastify__toast {
-  background: color-mix(in srgb, var(--bg-elevado) 90%, transparent) !important;
-  backdrop-filter: blur(18px);
-  border: 1px solid var(--borda);
-  border-radius: 1rem !important;
+  background: var(--bg-elevado) !important;
+  box-shadow: var(--elevacao-2) !important;
+  border-radius: 0.75rem !important;
   color: var(--texto) !important;
-  font-family: var(--font-inter), sans-serif;
+  font-family: inherit;
 }

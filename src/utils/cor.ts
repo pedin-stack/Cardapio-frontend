@@ -18,11 +18,11 @@ function luminancia(hex: string): number {
 }
 
 /**
- * Texto sobre o destaque: branco, a não ser que a cor seja clara (amarelo, ocre, pastel), aí quase preto.
- * ponytail: corte em 0,4 (não no ponto de contraste igual, ~0,18) para manter o branco sobre o laranja da marca.
+ * Texto sobre o destaque: o que contrasta mais com a cor.
+ * O corte em 0,19 é onde o branco e o quase preto empatam; o laranja da marca (0,32) fica com o escuro, a 6,6:1 contra 2,85:1 do branco.
  */
 export function corDoTextoSobre(hex: string): string {
-  return luminancia(hex) > 0.4 ? "#111114" : "#ffffff";
+  return luminancia(hex) > 0.19 ? "#111114" : "#ffffff";
 }
 
 /** Variáveis CSS do tema a partir da cor do restaurante (os derivados seguem a cor). */

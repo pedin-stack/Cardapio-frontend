@@ -34,7 +34,7 @@ export function BotaoCurtir({ curtido, onAlternar, tamanho = "lg", className }: 
         initial={{ scale: curtido ? 0.4 : 1 }}
         animate={{ scale: 1 }}
         transition={{ type: "spring", stiffness: 520, damping: 14 }}
-        className={curtido ? "text-(--destaque) drop-shadow-[0_0_12px_color-mix(in_srgb,var(--destaque)_70%,transparent)]" : "text-white"}
+        className={curtido ? "text-(--destaque)" : "text-white"}
       >
         <HeartIcon size={icone} weight={curtido ? "fill" : "bold"} aria-hidden />
       </motion.span>
@@ -45,7 +45,7 @@ export function BotaoCurtir({ curtido, onAlternar, tamanho = "lg", className }: 
             <motion.span
               key={angulo}
               aria-hidden
-              className="pointer-events-none absolute size-1.5 rounded-full gradiente-destaque"
+              className="pointer-events-none absolute size-1.5 rounded-full bg-(--destaque)"
               initial={{ x: 0, y: 0, opacity: 1, scale: 1 }}
               animate={{ x: Math.cos(angulo) * 34, y: Math.sin(angulo) * 34, opacity: 0, scale: 0.4 }}
               exit={{ opacity: 0 }}

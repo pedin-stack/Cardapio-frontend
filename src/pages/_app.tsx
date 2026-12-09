@@ -1,7 +1,7 @@
 import type { AppProps } from "next/app";
 import Head from "next/head";
 import { useRouter } from "next/router";
-import { Fredoka, Inter } from "next/font/google";
+import { Fredoka } from "next/font/google";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { MotionConfig } from "framer-motion";
 import { ToastContainer } from "react-toastify";
@@ -10,7 +10,6 @@ import "react-toastify/dist/ReactToastify.css";
 import { queryClient } from "@/api/queryClient";
 import "@/styles/globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const fredoka = Fredoka({ subsets: ["latin"], variable: "--font-fredoka", display: "swap" });
 
 export default function App({ Component, pageProps }: AppProps) {
@@ -26,7 +25,7 @@ export default function App({ Component, pageProps }: AppProps) {
           <meta name="color-scheme" content={escuro ? "dark" : "light"} />
           <title>MenuClip</title>
         </Head>
-        <div className={`${inter.variable} ${fredoka.variable} font-sans ${escuro ? "tema-escuro" : ""}`}>
+        <div className={`${fredoka.variable} font-sans ${escuro ? "tema-escuro" : ""}`}>
           <Component {...pageProps} />
           <ToastContainer position="top-center" theme={escuro ? "dark" : "light"} autoClose={3000} hideProgressBar newestOnTop />
         </div>

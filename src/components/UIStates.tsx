@@ -3,15 +3,12 @@
  */
 import type { ReactNode } from "react";
 import { motion } from "framer-motion";
-import { WarningCircleIcon } from "@phosphor-icons/react";
+import { CircleNotchIcon, WarningCircleIcon } from "@phosphor-icons/react";
 
 export function LoadingState({ rotulo = "Carregando…" }: { rotulo?: string }) {
   return (
     <div role="status" aria-live="polite" className="flex flex-col items-center justify-center gap-4 py-24 text-(--texto-suave)">
-      <span className="relative flex size-10">
-        <span className="absolute inset-0 animate-ping rounded-full bg-(--destaque)/30" />
-        <span className="relative size-10 rounded-full gradiente-destaque" />
-      </span>
+      <CircleNotchIcon size={32} className="animate-spin text-(--principal-forte)" aria-hidden />
       <span className="text-sm">{rotulo}</span>
     </div>
   );
@@ -36,7 +33,7 @@ export function ErrorState({ mensagem, onRetry }: ErrorStateProps) {
         <button
           type="button"
           onClick={onRetry}
-          className="rounded-full vidro-claro px-5 py-2 text-sm font-medium transition hover:bg-(--superficie-max) active:scale-95"
+          className="rounded-xl vidro-claro px-5 py-2 text-sm font-medium transition hover:bg-(--superficie-max) active:scale-95"
         >
           Tentar de novo
         </button>

@@ -36,7 +36,7 @@ export function CampoIngredientes({ ingredientes, onChange, erro, rotulo = "Ingr
       <label htmlFor={id} className="text-sm font-medium text-(--texto-suave)">
         {rotulo}
       </label>
-      <div className={`${CLASSE_CAMPO} flex flex-wrap items-center gap-1.5 px-2.5 py-2 focus-within:ring-2 focus-within:ring-(--destaque)/70`}>
+      <div className={`${CLASSE_CAMPO} flex flex-wrap items-center gap-1.5 px-2.5 py-2 focus-within:ring-2 focus-within:ring-(--principal-forte)`}>
         <AnimatePresence initial={false}>
           {ingredientes.map((ingrediente) => (
             <motion.span

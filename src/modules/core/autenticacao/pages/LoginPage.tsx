@@ -47,30 +47,17 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="relative flex min-h-svh items-center justify-center overflow-hidden px-5">
+    <main className="flex min-h-svh items-center justify-center px-5">
       <Head>
         <title>Entrar · MenuClip</title>
       </Head>
-      <motion.div
-        aria-hidden
-        className="absolute -top-20 -left-20 size-80 rounded-full bg-(--principal)/30 blur-[100px]"
-        animate={{ x: [0, 40, 0], y: [0, 30, 0] }}
-        transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-      />
-      <motion.div
-        aria-hidden
-        className="absolute -right-24 bottom-0 size-80 rounded-full bg-(--destaque)/20 blur-[100px]"
-        animate={{ x: [0, -30, 0], y: [0, -40, 0] }}
-        transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
-      />
-
       <motion.form
         onSubmit={handleSubmit(handleEnviar)}
         noValidate
         initial={{ opacity: 0, y: 30, scale: 0.97 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        className="relative flex w-full max-w-sm flex-col gap-5 rounded-[2rem] vidro p-7 shadow-2xl"
+        className="relative flex w-full max-w-sm flex-col gap-5 rounded-2xl border border-(--borda) bg-(--bg-elevado) p-7"
       >
         <div className="flex flex-col items-center gap-3 text-center">
           <Logo className="text-3xl" />

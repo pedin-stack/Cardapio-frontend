@@ -88,7 +88,7 @@ export function CarrosselMidia({ item, modoVideo, mudo, prioridade, onToque, arr
 
   if (total === 0) {
     return (
-      <div className="grid size-full place-items-center bg-[radial-gradient(circle_at_30%_20%,color-mix(in_srgb,var(--destaque)_35%,transparent),transparent_60%),radial-gradient(circle_at_70%_80%,color-mix(in_srgb,var(--destaque-2)_25%,transparent),transparent_55%)]">
+      <div className="grid size-full place-items-center bg-(--superficie)">
         <ForkKnifeIcon size={64} weight="thin" className="text-white/40" aria-hidden />
       </div>
     );
@@ -146,7 +146,7 @@ export function CarrosselMidia({ item, modoVideo, mudo, prioridade, onToque, arr
         <div
           className={`pointer-events-none absolute top-1/2 flex items-center gap-1 rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
             puxando.direcao === 1 ? "right-3" : "left-3 flex-row-reverse"
-          } ${puxando.progresso >= 1 ? "gradiente-destaque text-(--sobre-destaque)" : "vidro text-white"}`}
+          } ${puxando.progresso >= 1 ? "bg-(--destaque) text-(--sobre-destaque)" : "vidro text-white"}`}
           style={{ opacity: 0.35 + puxando.progresso * 0.65, transform: `translateY(-50%) translateX(${(1 - puxando.progresso) * 24 * puxando.direcao}px)` }}
           aria-hidden
         >

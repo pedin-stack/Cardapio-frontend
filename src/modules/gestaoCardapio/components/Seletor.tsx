@@ -70,7 +70,7 @@ export function Seletor<T extends string | null>({ rotulo, opcoes, valor, onChan
         aria-expanded={aberto}
         aria-controls={`${id}-lista`}
         aria-label={`${rotulo}: ${opcoes[selecionado]?.nome ?? ""}`}
-        className="flex w-full items-center justify-between gap-2 rounded-full bg-(--bg-elevado) px-4 py-2 text-sm ring-1 ring-(--borda) transition outline-none hover:bg-(--superficie-forte) focus-visible:ring-2 focus-visible:ring-(--destaque)/70"
+        className="flex w-full items-center justify-between gap-2 rounded-xl bg-(--bg-elevado) px-4 py-2 text-sm ring-1 ring-(--borda) transition outline-none hover:bg-(--superficie-forte) focus-visible:ring-2 focus-visible:ring-(--principal-forte)"
       >
         <span className="truncate">{opcoes[selecionado]?.nome}</span>
         <CaretDownIcon aria-hidden className={`shrink-0 text-(--texto-suave) transition-transform ${aberto ? "rotate-180" : ""}`} />
@@ -89,7 +89,7 @@ export function Seletor<T extends string | null>({ rotulo, opcoes, valor, onChan
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.98 }}
             transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute inset-x-0 border border-(--borda) bg-(--bg-elevado) z-20 mt-2 max-h-80 origin-top overflow-y-auto rounded-2xl p-1.5 shadow-[0_20px_50px_-12px_var(--sombra)] outline-none"
+            className="absolute inset-x-0 bg-(--bg-elevado) z-20 mt-2 max-h-80 origin-top overflow-y-auto rounded-2xl p-1.5 shadow-(--elevacao-2) outline-none"
           >
             {opcoes.map((opcao, indice) => (
               <li

@@ -56,7 +56,7 @@ export function GaleriaImagens({ imagens, onChange, onEnviando }: GaleriaImagens
                 >
                   <Image src={imagem.url} alt={`Foto ${i + 1}`} fill sizes="112px" unoptimized={ehPreviaLocal(imagem.url)} className="pointer-events-none object-cover" />
                   {i === 0 && (
-                    <span className="absolute bottom-1.5 left-1.5 rounded-full bg-black/60 px-2 py-0.5 text-[10px] text-white font-bold tracking-wide uppercase backdrop-blur">
+                    <span className="absolute bottom-1.5 left-1.5 rounded-full bg-black/60 px-2 py-0.5 text-[10px] text-white font-bold tracking-wide uppercase">
                       Capa
                     </span>
                   )}
@@ -64,7 +64,7 @@ export function GaleriaImagens({ imagens, onChange, onEnviando }: GaleriaImagens
                     type="button"
                     onClick={() => onChange(imagens.filter((outra) => outra.caminho !== imagem.caminho))}
                     aria-label={`Remover foto ${i + 1}`}
-                    className="absolute top-1.5 right-1.5 grid size-7 place-items-center rounded-full bg-black/60 text-white backdrop-blur transition hover:bg-black/80"
+                    className="absolute top-1.5 right-1.5 grid size-7 place-items-center rounded-full bg-black/60 text-white transition hover:bg-black/80"
                   >
                     <XIcon size={14} weight="bold" aria-hidden />
                   </button>

@@ -199,7 +199,7 @@ function FormularioAdicional({ adicional, onClose }: { adicional: Adicional | "n
         <fieldset className="flex flex-col gap-2">
           <legend className="mb-1 text-sm font-medium text-(--texto-suave)">Pratos que oferecem ({selecionados.length})</legend>
           <div className="flex items-center gap-2">
-            <label className="flex min-w-0 flex-1 items-center gap-2 rounded-full bg-(--superficie) px-4 py-2.5 ring-1 ring-(--borda) focus-within:ring-2 focus-within:ring-(--destaque)/70">
+            <label className="flex min-w-0 flex-1 items-center gap-2 rounded-xl bg-(--superficie) px-4 py-2.5 ring-1 ring-(--borda) focus-within:ring-2 focus-within:ring-(--principal-forte)">
               <MagnifyingGlassIcon size={16} className="shrink-0 text-(--texto-suave)" aria-hidden />
               <span className="sr-only">Buscar prato</span>
               <input
@@ -214,7 +214,7 @@ function FormularioAdicional({ adicional, onClose }: { adicional: Adicional | "n
               type="button"
               onClick={alternarFiltrados}
               disabled={filtrados.length === 0}
-              className="shrink-0 rounded-full px-3 py-2 text-sm font-medium text-(--principal-forte) disabled:opacity-40"
+              className="shrink-0 rounded-lg px-3 py-2 text-sm font-medium text-(--principal-forte) disabled:opacity-40"
             >
               {todosMarcados ? "Desmarcar" : "Marcar"} {busca.trim() ? "filtrados" : "todos"}
             </button>
