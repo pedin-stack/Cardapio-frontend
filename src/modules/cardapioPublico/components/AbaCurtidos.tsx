@@ -4,13 +4,16 @@
  */
 import Image from "next/image";
 import { AnimatePresence, motion, type PanInfo } from "framer-motion";
-import { ForkKnifeIcon, HeartBreakIcon, MinusIcon, PlusIcon, XIcon } from "@phosphor-icons/react";
+import { ForkKnifeIcon, HeartBreakIcon, MinusIcon, MopedIcon, PlusIcon, XIcon } from "@phosphor-icons/react";
 
+import { Botao } from "@/components/Botao";
 import { EmptyState } from "@/components/UIStates";
 import { formatarMoeda } from "@/utils/formatarMoeda";
 
-import { QUANTIDADE_MAXIMA, precoUnitario } from "../hooks/useCurtidos";
+import { QUANTIDADE_MAXIMA } from "../hooks/useCurtidos";
+import { precoUnitario } from "../utils/pedidoPayload";
 import type { ItemPublico } from "../types/cardapioPublico";
+import { calcularSubtotal } from "../utils/pedidoPayload";
 
 type AbaCurtidosProps = {
   itens: ItemPublico[];
@@ -21,16 +24,30 @@ type AbaCurtidosProps = {
   onRemover: (itemId: string) => void;
   onAbrir: (item: ItemPublico) => void;
   onVoltarAoCardapio: () => void;
+  /** O restaurante aceita pedidos de delivery agora. */
+  isDeliveryAtivo: boolean;
+  onDelivery: () => void;
 };
 
-export function AbaCurtidos({ itens, quantidade, escolhas, adicionais, onDefinirQuantidade, onRemover, onAbrir, onVoltarAoCardapio }: AbaCurtidosProps) {
-  const total = itens.reduce((soma, item) => soma + precoUnitario(item, adicionais(item.id)) * quantidade(item.id), 0);
+export function AbaCurtidos({
+  itens,
+  quantidade,
+  escolhas,
+  adicionais,
+  onDefinirQuantidade,
+  onRemover,
+  onAbrir,
+  onVoltarAoCardapio,
+  isDeliveryAtivo,
+  onDelivery,
+}: AbaCurtidosProps) {
+  const total = calcularSubtotal(itens, quantidade, adicionais);
   const unidades = itens.reduce((soma, item) => soma + quantidade(item.id), 0);
 
   return (
     <motion.section
       aria-label="Curtidos"
-      className="fixed inset-0 z-30 mx-auto flex max-w-[480px] flex-col bg-(--bg)/95 backdrop-blur-2xl"
+      className="fixed inset-0 z-30 mx-auto flex max-w-[480px] flex-col bg-(--bg)"
       initial={{ opacity: 0, x: 60 }}
       animate={{ opacity: 1, x: 0 }}
       exit={{ opacity: 0, x: 60 }}
@@ -50,7 +67,7 @@ export function AbaCurtidos({ itens, quantidade, escolhas, adicionais, onDefinir
             <button
               type="button"
               onClick={onVoltarAoCardapio}
-              className="rounded-full gradiente-destaque px-6 py-2.5 text-sm font-semibold text-(--sobre-destaque)"
+              className="rounded-xl bg-(--destaque) px-6 py-2.5 text-sm font-semibold text-(--sobre-destaque)"
             >
               Explorar o cardápio
             </button>
@@ -58,7 +75,7 @@ export function AbaCurtidos({ itens, quantidade, escolhas, adicionais, onDefinir
         />
       ) : (
         <>
-          <ul className="sem-scrollbar flex-1 space-y-3 overflow-y-auto px-4 pb-48">
+          <ul className="sem-scrollbar flex-1 space-y-3 overflow-y-auto px-4 pb-64">
             <AnimatePresence initial={false}>
               {itens.map((item, i) => (
                 <CurtidoLinha
@@ -78,7 +95,7 @@ export function AbaCurtidos({ itens, quantidade, escolhas, adicionais, onDefinir
 
           <motion.div
             layout
-            className="fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+5.75rem)] mx-auto w-[calc(100%-2rem)] max-w-[22rem] rounded-3xl vidro px-5 py-4"
+            className="fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+5.75rem)] mx-auto w-[calc(100%-2rem)] max-w-[22rem] rounded-2xl border border-(--borda) bg-(--bg-elevado) px-5 py-4"
           >
             <div className="flex items-baseline justify-between">
               <span className="text-sm text-(--texto-suave)">
@@ -88,6 +105,11 @@ export function AbaCurtidos({ itens, quantidade, escolhas, adicionais, onDefinir
                 {formatarMoeda(total)}
               </motion.span>
             </div>
+            {isDeliveryAtivo && (
+              <Botao icone={<MopedIcon size={18} weight="bold" aria-hidden />} onClick={onDelivery} className="mt-3 w-full py-3">
+                Pedir delivery
+              </Botao>
+            )}
           </motion.div>
         </>
       )}
@@ -131,7 +153,7 @@ function CurtidoLinha({ item, indice, quantidade, escolhas, adicionais, onDefini
         dragConstraints={{ left: 0, right: 0 }}
         dragElastic={{ left: 0.7, right: 0 }}
         onDragEnd={handleSoltar}
-        className="flex items-center gap-3 rounded-2xl vidro-claro p-2.5 pr-3"
+        className="flex items-center gap-3 rounded-xl bg-(--superficie) p-2.5 pr-3"
       >
         <button
           type="button"
@@ -180,7 +202,7 @@ type QuantidadeProps = {
 
 function Quantidade({ item, quantidade, onDefinirQuantidade }: QuantidadeProps) {
   return (
-    <div className="flex shrink-0 items-center gap-1 rounded-full bg-white/8 p-0.5 ring-1 ring-white/10" role="group" aria-label={`Quantidade de ${item.nome}`}>
+    <div className="flex shrink-0 items-center gap-1 rounded-full bg-white/8 p-0.5" role="group" aria-label={`Quantidade de ${item.nome}`}>
       <motion.button
         type="button"
         whileTap={{ scale: 0.85 }}

@@ -147,7 +147,7 @@ export default function ItemFormPage() {
             variants={secao}
             initial="oculto"
             animate="visivel"
-            className="flex flex-col gap-5 rounded-3xl bg-(--bg-elevado) p-4 ring-1 ring-(--borda) lg:sticky lg:top-24 lg:row-span-2"
+            className="flex flex-col gap-5 rounded-2xl bg-(--bg-elevado) p-4 ring-1 ring-(--borda) lg:sticky lg:top-24 lg:row-span-2"
           >
             <Controller
               control={control}

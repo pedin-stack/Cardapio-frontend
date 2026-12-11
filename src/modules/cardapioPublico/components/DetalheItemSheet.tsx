@@ -15,7 +15,7 @@ import { EscolhaEstrelas, MediaEstrelas } from "./Estrelas";
 import { SecaoComentarios } from "./SecaoComentarios";
 import { useAvaliarItem } from "../hooks/useAvaliarItem";
 import type { ClienteCardapio } from "../hooks/useCliente";
-import { precoUnitario } from "../hooks/useCurtidos";
+import { precoUnitario } from "../utils/pedidoPayload";
 import type { ItemPublico } from "../types/cardapioPublico";
 
 type DetalheItemSheetProps = {
@@ -86,10 +86,8 @@ export function DetalheItemSheet({
 
           <motion.div custom={0} variants={aparecer} initial="oculto" animate="visivel" className="flex items-start justify-between gap-4">
             <div className="min-w-0">
-              {nomesCategorias.length > 0 && (
-                <p className="mb-1 text-xs font-medium tracking-wider text-(--destaque-2) uppercase">{nomesCategorias.join(" · ")}</p>
-              )}
               <h3 className="font-display text-2xl leading-tight font-semibold break-words">{item.nome}</h3>
+              {nomesCategorias.length > 0 && <p className="mt-1 text-sm text-(--texto-suave)">{nomesCategorias.join(" · ")}</p>}
               <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
                 <p className="text-xl font-semibold text-white">{formatarMoeda(precoUnitario(item, adicionais))}</p>
                 <MediaEstrelas media={item.avaliacaoMedia} total={item.avaliacoes} />
@@ -127,7 +125,7 @@ export function DetalheItemSheet({
                       return (
                         <label
                           key={opcao}
-                          className={`flex cursor-pointer items-center gap-2 rounded-full px-3.5 py-2 text-sm ring-1 transition-colors has-focus-visible:ring-2 has-focus-visible:ring-(--destaque) ${
+                          className={`flex cursor-pointer items-center gap-2 rounded-full px-3.5 py-2 text-sm ring-1 transition-colors has-focus-visible:ring-2 has-focus-visible:ring-(--principal-forte) ${
                             marcada ? "bg-(--destaque-suave) ring-(--destaque)" : "bg-white/6 ring-white/12"
                           }`}
                         >
@@ -157,7 +155,7 @@ export function DetalheItemSheet({
                 return (
                   <label
                     key={adicional.id}
-                    className={`flex cursor-pointer items-center gap-3 rounded-2xl px-4 py-3 text-sm ring-1 transition-colors has-focus-visible:ring-2 has-focus-visible:ring-(--destaque) ${
+                    className={`flex cursor-pointer items-center gap-3 rounded-2xl px-4 py-3 text-sm ring-1 transition-colors has-focus-visible:ring-2 has-focus-visible:ring-(--principal-forte) ${
                       marcado ? "bg-(--destaque-suave) ring-(--destaque)" : "bg-white/6 ring-white/12"
                     }`}
                   >
@@ -180,7 +178,7 @@ export function DetalheItemSheet({
                     initial={{ opacity: 0, scale: 0.85 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ delay: 0.25 + i * 0.03, type: "spring", stiffness: 400, damping: 24 }}
-                    className="rounded-full bg-white/8 px-3 py-1 text-sm ring-1 ring-white/10"
+                    className="rounded-full bg-white/8 px-3 py-1 text-sm"
                   >
                     {ingrediente}
                   </motion.li>

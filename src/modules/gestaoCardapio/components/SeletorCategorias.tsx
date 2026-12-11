@@ -82,7 +82,7 @@ export function SeletorCategorias({ selecionadas, onChange }: SeletorCategoriasP
           maxLength={60}
           placeholder="Nova categoria (ex.: Cafés)"
           aria-label="Nova categoria"
-          className="min-w-0 flex-1 rounded-full bg-(--superficie) px-4 py-2 text-sm ring-1 ring-(--borda) outline-none focus:ring-2 focus:ring-(--destaque)/70"
+          className="min-w-0 flex-1 rounded-xl bg-(--superficie) px-4 py-2 text-sm ring-1 ring-(--borda) outline-none focus:ring-2 focus:ring-(--principal-forte)"
         />
         <motion.button
           type="button"

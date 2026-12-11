@@ -18,7 +18,7 @@ export function renovarValidade() {
 
 /**
  * Vencidas as 4 h (ou sem validade, dado de antes dela existir), o navegador esquece toda chave `cardapio-*` — de
- * todos os restaurantes — menos a do cliente identificado, e ganha outro id: a volta no dia seguinte é outra visita.
+ * todos os restaurantes — menos a do cliente identificado e os pedidos de delivery, e ganha outro id: a volta no dia seguinte é outra visita.
  * Trocar o id importa: a curtida antiga segue ativa na API, então com o mesmo id curtir de novo não contaria e
  * descurtir desfaria o pedido da visita anterior.
  */
@@ -28,7 +28,10 @@ export function esquecerSeVencido() {
     const chaves = Array.from({ length: localStorage.length }, (_, i) => localStorage.key(i) ?? "");
     for (const chave of chaves) {
       const identificado = chave.startsWith("cardapio-cliente:") && localStorage.getItem(chave) !== JSON.stringify("anonimo");
-      if (chave.startsWith("cardapio-") && !identificado) localStorage.removeItem(chave);
+      // Os pedidos de delivery também ficam: o token do pedido é quem dá acesso a ele, não o dispositivo, e o
+      // cliente precisa acompanhar uma entrega que passa de 4 h.
+      const pedido = chave.startsWith("cardapio-pedidos:");
+      if (chave.startsWith("cardapio-") && !identificado && !pedido) localStorage.removeItem(chave);
     }
     renovarValidade();
   } catch {

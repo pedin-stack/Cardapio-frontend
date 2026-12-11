@@ -11,7 +11,6 @@ import { mensagemSeguraDeErro } from "@/api/mensagemErro";
 import { esquecerSeVencido, renovarValidade } from "@/utils/dispositivo";
 
 import { curtirItem, descurtirItem } from "../services/cardapioPublicoService";
-import type { ItemPublico } from "../types/cardapioPublico";
 
 const chave = (slug: string) => `cardapio-curtidos:${slug}`;
 /** Quantidade e escolhas ficam numa chave à parte: a lista antiga continua válida nos navegadores. */
@@ -21,11 +20,6 @@ export const QUANTIDADE_MAXIMA = 99;
 
 /** Por item: quantidade pedida, a opção escolhida em cada especificação (grupo → opção) e os adicionais marcados. */
 export type DetalheCurtido = { quantidade: number; escolhas: Record<string, string>; adicionais?: string[] };
-
-/** Valor de uma unidade com os adicionais marcados que o item ainda oferece (o gestor pode ter mudado). */
-export function precoUnitario(item: ItemPublico, adicionalIds: string[]): number {
-  return item.adicionais.reduce((total, adicional) => (adicionalIds.includes(adicional.id) ? total + adicional.valor : total), item.valor);
-}
 
 function ler(slug: string): string[] {
   try {
@@ -132,9 +126,20 @@ export function useCurtidos(slug: string | undefined) {
     [atualizarDetalhe],
   );
 
+  // DECISÃO: zera só o navegador, sem chamar a API — descurtir na API viraria "quase pedido" nas métricas, e o
+  // prato acabou de ser pedido (alternativa descartada: descurtir um a um com `alternar`).
+  const limpar = useCallback(() => {
+    if (!slug) return;
+    setCurtidos([]);
+    setDetalhes({});
+    gravar(chave(slug), []);
+    gravar(chaveDetalhes(slug), {});
+  }, [slug]);
+
   return {
     curtidos,
     alternar,
+    limpar,
     isCurtido: (itemId: string) => curtidos.includes(itemId),
     quantidade: (itemId: string) => detalhes[itemId]?.quantidade ?? 1,
     escolhas: (itemId: string) => detalhes[itemId]?.escolhas ?? {},

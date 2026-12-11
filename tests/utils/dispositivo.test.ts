@@ -39,6 +39,14 @@ describe("esquecerSeVencido", () => {
     expect(Number(dados.get("cardapio-validade"))).toBeGreaterThan(Date.now() + 3.9 * HORA);
   });
 
+  it("vencido mantém os pedidos de delivery, que pertencem ao token e não ao dispositivo", () => {
+    dados.set("cardapio-pedidos:casa", JSON.stringify([{ id: "p", token: "t", lidas: 0 }]));
+    dados.set("cardapio-validade", String(Date.now() - 1));
+    esquecerSeVencido();
+    expect(dados.has("cardapio-pedidos:casa")).toBe(true);
+    expect(dados.has("cardapio-curtidos:casa")).toBe(false);
+  });
+
   it("sem validade (dado de antes dela) conta como vencido", () => {
     esquecerSeVencido();
     expect(dados.has("cardapio-curtidos:casa")).toBe(false);

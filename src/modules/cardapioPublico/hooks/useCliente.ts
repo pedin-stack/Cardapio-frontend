@@ -7,13 +7,15 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { esquecerSeVencido, renovarValidade } from "@/utils/dispositivo";
+import { soDigitos } from "@/utils/mascaras";
 
 import { identificarCliente } from "../services/cardapioPublicoService";
 import type { IdentificacaoCliente } from "../types/cardapioPublico";
 
 const chave = (slug: string) => `cardapio-cliente:${slug}`;
 
-type ClienteIdentificado = { token: string; nome: string; avaliacoes: Record<string, number> };
+/** `telefone` (só dígitos) falta em quem se identificou antes de o delivery existir. */
+type ClienteIdentificado = { token: string; nome: string; avaliacoes: Record<string, number>; telefone?: string };
 /** null = ainda não decidiu (o modal da entrada abre); "anonimo" = escolheu seguir sem login. */
 type Estado = ClienteIdentificado | "anonimo" | null;
 type Acao = (token: string) => void;
@@ -24,8 +26,13 @@ function ler(slug: string): Estado {
     const valor: unknown = bruto ? JSON.parse(bruto) : null;
     if (valor === "anonimo") return "anonimo";
     if (valor && typeof valor === "object" && typeof (valor as ClienteIdentificado).token === "string") {
-      const { token, nome, avaliacoes } = valor as ClienteIdentificado;
-      return { token, nome: String(nome ?? ""), avaliacoes: avaliacoes && typeof avaliacoes === "object" ? avaliacoes : {} };
+      const { token, nome, avaliacoes, telefone } = valor as ClienteIdentificado;
+      return {
+        token,
+        nome: String(nome ?? ""),
+        avaliacoes: avaliacoes && typeof avaliacoes === "object" ? avaliacoes : {},
+        telefone: typeof telefone === "string" ? telefone : undefined,
+      };
     }
     return null;
   } catch {
@@ -73,7 +80,7 @@ export function useCliente(slug: string | undefined) {
     async (dados: IdentificacaoCliente) => {
       if (!slug) return;
       const sessao = await identificarCliente(slug, dados);
-      atualizar(() => ({ token: sessao.token, nome: sessao.nome, avaliacoes: {} }));
+      atualizar(() => ({ token: sessao.token, nome: sessao.nome, avaliacoes: {}, telefone: soDigitos(dados.telefone) }));
       setPedindo(false);
       pendente.current?.(sessao.token);
       pendente.current = null;
@@ -119,6 +126,8 @@ export function useCliente(slug: string | undefined) {
 
   return {
     cliente,
+    /** Só dígitos; null para quem se identificou antes de o delivery existir. */
+    telefone: cliente?.telefone ?? null,
     /** Primeira visita: ainda não escolheu entre identificar-se e seguir sem login. */
     precisaDecidir: carregado && estado === null,
     pedindo,

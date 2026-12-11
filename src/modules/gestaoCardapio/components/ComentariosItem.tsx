@@ -19,7 +19,7 @@ export function ComentariosItem({ itemId }: { itemId: string }) {
   );
 
   return (
-    <section aria-labelledby="comentarios-item" className="mt-8 flex flex-col gap-3 rounded-3xl bg-(--bg-elevado) p-4 ring-1 ring-(--borda) lg:p-6">
+    <section aria-labelledby="comentarios-item" className="mt-8 flex flex-col gap-3 rounded-2xl bg-(--bg-elevado) p-4 ring-1 ring-(--borda) lg:p-6">
       <h2 id="comentarios-item" className="font-display text-lg font-semibold">
         Comentários dos clientes
       </h2>
@@ -68,7 +68,7 @@ export function ComentariosItem({ itemId }: { itemId: string }) {
           type="button"
           onClick={carregarMais}
           disabled={carregandoMais}
-          className="self-start rounded-full px-3 py-2 text-sm font-medium text-(--principal-forte) disabled:opacity-50"
+          className="self-start rounded-lg px-3 py-2 text-sm font-medium text-(--principal-forte) disabled:opacity-50"
         >
           {carregandoMais ? "Carregando…" : "Ver mais comentários"}
         </button>

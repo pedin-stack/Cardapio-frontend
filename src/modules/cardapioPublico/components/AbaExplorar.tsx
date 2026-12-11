@@ -57,14 +57,14 @@ export function AbaExplorar({ itens, categorias, onAbrir }: AbaExplorarProps) {
   return (
     <motion.section
       aria-label="Explorar"
-      className="fixed inset-0 z-30 mx-auto flex max-w-[480px] flex-col bg-(--bg)/95 backdrop-blur-2xl"
+      className="fixed inset-0 z-30 mx-auto flex max-w-[480px] flex-col bg-(--bg)"
       initial={{ opacity: 0, y: 30 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 30 }}
       transition={{ type: "spring", stiffness: 300, damping: 32 }}
     >
       <header className="px-3 pt-[calc(env(safe-area-inset-top)+0.75rem)] pb-3">
-        <label className="flex items-center gap-2 rounded-full vidro px-4 py-2.5 focus-within:ring-2 focus-within:ring-(--destaque)/70">
+        <label className="flex items-center gap-2 rounded-xl bg-(--superficie-forte) px-4 py-2.5 focus-within:ring-2 focus-within:ring-(--principal-forte)">
           <MagnifyingGlassIcon size={18} className="shrink-0 text-(--texto-suave)" aria-hidden />
           <span className="sr-only">Buscar no cardápio</span>
           <input
@@ -147,7 +147,7 @@ function BlocoExplorar({ item, posicao, atraso, onAbrir }: BlocoExplorarProps) {
         {capa ? (
           <Image src={capa} alt="" fill sizes="(max-width: 480px) 33vw, 160px" className="object-cover transition-transform duration-500 active:scale-105" />
         ) : (
-          <div className="grid size-full place-items-center bg-[radial-gradient(circle_at_30%_20%,color-mix(in_srgb,var(--destaque)_35%,transparent),transparent_60%)]">
+          <div className="grid size-full place-items-center bg-(--superficie)">
             <ForkKnifeIcon size={32} weight="thin" className="text-white/40" aria-hidden />
           </div>
         )}

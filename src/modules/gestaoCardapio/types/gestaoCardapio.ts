@@ -2,6 +2,7 @@
  * @description Espelhos dos DTOs do gestor (backend: modules/cardapio/{categoria,itemcardapio,metrica}).
  */
 import type { CurtidaPorHorario } from "@/types/metricas";
+import type { PapelEquipe } from "@/types/pedidos";
 
 /** `CategoriaResponseDTO`. */
 export type Categoria = {
@@ -81,6 +82,35 @@ export type MeuRestaurante = {
   whatsapp?: string;
   /** Usuário, sem o @. */
   instagram?: string;
+  /** Aceita pedidos de delivery agora. */
+  deliveryAtivo: boolean;
+  /** Taxa de entrega em reais (0 = grátis). */
+  taxaEntrega: number;
+};
+
+/** Corpo de K1 (`PUT /meu-restaurante/delivery`). */
+export type DeliveryPayload = {
+  deliveryAtivo: boolean;
+  taxaEntrega: number;
+};
+
+export type StatusUsuario = "ATIVO" | "INATIVO";
+
+/** `MembroEquipe` (K2): funcionário ou entregador do restaurante. */
+export type MembroEquipe = {
+  id: string;
+  nome: string;
+  email: string;
+  papel: PapelEquipe;
+  status: StatusUsuario;
+};
+
+/** Corpo de K3: senha de 8 a 72 caracteres. */
+export type MembroEquipePayload = {
+  nome: string;
+  email: string;
+  senha: string;
+  papel: PapelEquipe;
 };
 
 /** `RestauranteAparenciaRequestDTO`: `null` remove o recurso (cor padrão, sem logo, sem vídeo, sem rede). */

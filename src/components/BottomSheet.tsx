@@ -1,5 +1,5 @@
 /**
- * @description Folha inferior em vidro (mobile-first): sobe com mola, fecha arrastando para baixo, no fundo
+ * @description Folha inferior sólida (mobile-first): sobe com mola, fecha arrastando para baixo, no fundo
  * escurecido ou com Esc. A11y de modal: role="dialog", aria-modal, foco inicial no fechar e devolvido ao sair.
  */
 import { useEffect, useId, useRef, type ReactNode } from "react";
@@ -19,20 +19,25 @@ export function BottomSheet({ isOpen, onClose, titulo, tituloOculto, children }:
   const tituloId = useId();
   const fechar = useRef<HTMLButtonElement>(null);
   const controles = useDragControls();
+  // A página re-renderiza (polling) e passa um `onClose` novo: no ref, o efeito não reinicia nem rouba o foco.
+  const aoFechar = useRef(onClose);
+  useEffect(() => {
+    aoFechar.current = onClose;
+  });
 
   useEffect(() => {
     if (!isOpen) return;
     const anterior = document.activeElement as HTMLElement | null;
     fechar.current?.focus();
     const handleTeclar = (evento: KeyboardEvent) => {
-      if (evento.key === "Escape") onClose();
+      if (evento.key === "Escape") aoFechar.current();
     };
     document.addEventListener("keydown", handleTeclar);
     return () => {
       document.removeEventListener("keydown", handleTeclar);
       anterior?.focus?.();
     };
-  }, [isOpen, onClose]);
+  }, [isOpen]);
 
   const handleSoltar = (_: unknown, info: PanInfo) => {
     if (info.offset.y > 120 || info.velocity.y > 600) onClose();
@@ -43,7 +48,7 @@ export function BottomSheet({ isOpen, onClose, titulo, tituloOculto, children }:
       {isOpen && (
         <div className="fixed inset-0 z-50 flex items-end justify-center">
           <motion.div
-            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+            className="absolute inset-0 bg-black/50"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -54,7 +59,7 @@ export function BottomSheet({ isOpen, onClose, titulo, tituloOculto, children }:
             role="dialog"
             aria-modal="true"
             aria-labelledby={tituloId}
-            className="relative flex max-h-[92svh] w-full max-w-[480px] flex-col rounded-t-[2rem] vidro bg-(--bg-elevado)/80 shadow-[0_-20px_80px_-20px_var(--sombra)]"
+            className="relative flex max-h-[92svh] w-full max-w-[480px] flex-col rounded-t-2xl bg-(--bg-elevado) shadow-(--elevacao-2)"
             initial={{ y: "100%" }}
             animate={{ y: 0 }}
             exit={{ y: "100%" }}

@@ -17,7 +17,7 @@ export function CartaoMetrica({ indice, largo, titulo, subtitulo, children }: { 
       variants={surgirMetrica}
       initial="oculto"
       animate="visivel"
-      className={`rounded-3xl bg-(--bg-elevado) p-5 ring-1 ring-(--borda) ${largo ? "lg:col-span-2" : ""}`}
+      className={`rounded-2xl bg-(--bg-elevado) p-5 ring-1 ring-(--borda) ${largo ? "lg:col-span-2" : ""}`}
     >
       <h2 className="font-display text-base font-semibold">{titulo}</h2>
       <p className="mb-4 text-xs text-(--texto-fraco)">{subtitulo}</p>

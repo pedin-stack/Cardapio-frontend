@@ -87,17 +87,17 @@ export function ListaCardapio({ restaurante, capaReserva, secoes, videoAtivo, on
         ) : capa ? (
           <Image src={capa} alt="" fill priority sizes="(max-width: 480px) 100vw, 480px" className="object-cover" />
         ) : (
-          <div className="size-full bg-[radial-gradient(circle_at_20%_20%,color-mix(in_srgb,var(--destaque)_55%,transparent),transparent_55%),var(--fundo-sem-capa)]" />
+          <div className="size-full bg-(--fundo-sem-capa)" />
         )}
         <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-(--bg)" />
         <div className="absolute inset-x-0 bottom-0 px-5 pb-3">
-          <h1 className="font-display text-3xl leading-tight font-bold texto-gradiente text-balance">{restaurante.nome}</h1>
+          <h1 className="font-display text-3xl leading-tight font-bold text-balance">{restaurante.nome}</h1>
           {restaurante.descricao && <p className="mt-1 text-sm text-white/75">{restaurante.descricao}</p>}
         </div>
       </div>
 
       {/* Gruda no topo com fundo próprio, cobrindo a faixa do cabeçalho e dos chips: os pratos não aparecem por trás. */}
-      <div ref={barra} className="sticky top-0 z-10 bg-(--bg)/95 px-3 pt-[calc(env(safe-area-inset-top)+3.75rem)] pb-2 backdrop-blur-xl">
+      <div ref={barra} className="sticky top-0 z-10 border-b border-(--borda) bg-(--bg) px-3 pt-[calc(env(safe-area-inset-top)+3.75rem)] pb-2">
         {secoes.length > 1 && (
           <ChipsCategorias categorias={secoes.map((secao) => secao.categoria)} selecionada={ativa} onSelecionar={irPara} visivel />
         )}

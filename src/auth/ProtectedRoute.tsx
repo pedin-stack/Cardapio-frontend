@@ -38,7 +38,7 @@ export function ProtectedRoute({ permissao, children }: ProtectedRouteProps) {
         titulo="Acesso negado"
         descricao="Seu perfil não tem permissão para esta área."
         acao={
-          <Link href="/login" className="rounded-full vidro-claro px-5 py-2 text-sm font-medium">
+          <Link href="/login" className="rounded-xl vidro-claro px-5 py-2 text-sm font-medium">
             Entrar com outra conta
           </Link>
         }

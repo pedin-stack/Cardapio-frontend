@@ -16,7 +16,7 @@ import { PainelShell } from "@/components/PainelShell";
 import { Paginacao } from "@/components/Paginacao";
 import { EmptyState, ErrorState, LoadingState } from "@/components/UIStates";
 import { normalizar } from "@/utils/texto";
-import { formatarMoeda } from "@/utils/formatarMoeda";
+import { formatarMoeda, lerValorEmReais } from "@/utils/formatarMoeda";
 
 import { useAdicionaisPagina, useAdicionalAcoes } from "../hooks/useAdicionais";
 import { useItensCardapio } from "../hooks/useItensCardapio";
@@ -130,12 +130,6 @@ export default function AdicionaisPage() {
 
 type Erros = { nome?: string; valor?: string };
 
-/** "5,50" ou "5.50" → 5.5; NaN se não for um valor válido com até 2 casas. */
-function lerValor(texto: string): number {
-  const limpo = texto.trim().replace(/\s|R\$/g, "").replace(",", ".");
-  return /^\d{1,8}(\.\d{1,2})?$/.test(limpo) ? Number(limpo) : Number.NaN;
-}
-
 function FormularioAdicional({ adicional, onClose }: { adicional: Adicional | "novo" | null; onClose: () => void }) {
   const { salvar } = useAdicionalAcoes();
   const { itens, loading } = useItensCardapio();
@@ -173,7 +167,7 @@ function FormularioAdicional({ adicional, onClose }: { adicional: Adicional | "n
 
   const enviar = async (evento: FormEvent) => {
     evento.preventDefault();
-    const numero = lerValor(valor);
+    const numero = lerValorEmReais(valor);
     // Espelha o AdicionalRequestDTO: nome até 60, valor ≥ 0 com até 2 casas.
     const novos: Erros = {
       nome: nome.trim() ? undefined : "O nome do adicional é obrigatório.",
@@ -199,7 +193,7 @@ function FormularioAdicional({ adicional, onClose }: { adicional: Adicional | "n
         <fieldset className="flex flex-col gap-2">
           <legend className="mb-1 text-sm font-medium text-(--texto-suave)">Pratos que oferecem ({selecionados.length})</legend>
           <div className="flex items-center gap-2">
-            <label className="flex min-w-0 flex-1 items-center gap-2 rounded-full bg-(--superficie) px-4 py-2.5 ring-1 ring-(--borda) focus-within:ring-2 focus-within:ring-(--destaque)/70">
+            <label className="flex min-w-0 flex-1 items-center gap-2 rounded-xl bg-(--superficie) px-4 py-2.5 ring-1 ring-(--borda) focus-within:ring-2 focus-within:ring-(--principal-forte)">
               <MagnifyingGlassIcon size={16} className="shrink-0 text-(--texto-suave)" aria-hidden />
               <span className="sr-only">Buscar prato</span>
               <input
@@ -214,7 +208,7 @@ function FormularioAdicional({ adicional, onClose }: { adicional: Adicional | "n
               type="button"
               onClick={alternarFiltrados}
               disabled={filtrados.length === 0}
-              className="shrink-0 rounded-full px-3 py-2 text-sm font-medium text-(--principal-forte) disabled:opacity-40"
+              className="shrink-0 rounded-lg px-3 py-2 text-sm font-medium text-(--principal-forte) disabled:opacity-40"
             >
               {todosMarcados ? "Desmarcar" : "Marcar"} {busca.trim() ? "filtrados" : "todos"}
             </button>

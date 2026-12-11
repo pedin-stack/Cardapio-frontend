@@ -79,7 +79,7 @@ export function ComparacaoPeriodos({ indice }: { indice: number }) {
 }
 
 const CLASSE_DATA =
-  "min-w-0 flex-1 rounded-full bg-(--bg-elevado) px-3 py-2 text-sm ring-1 ring-(--borda) outline-none focus-visible:ring-2 focus-visible:ring-(--destaque)/70";
+  "min-w-0 flex-1 rounded-xl bg-(--bg-elevado) px-3 py-2 text-sm ring-1 ring-(--borda) outline-none focus-visible:ring-2 focus-visible:ring-(--principal-forte)";
 
 type CampoPeriodoProps = { letra: string; modo: ModoComparacao; valor: Intervalo; onChange: (intervalo: Intervalo) => void };
 

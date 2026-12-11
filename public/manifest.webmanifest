@@ -1,0 +1,11 @@
+{
+  "name": "MenuClip",
+  "short_name": "MenuClip",
+  "display": "standalone",
+  "background_color": "#0a1519",
+  "theme_color": "#0a1519",
+  "icons": [
+    { "src": "/icone.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

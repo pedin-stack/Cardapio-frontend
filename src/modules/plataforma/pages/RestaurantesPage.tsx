@@ -30,7 +30,7 @@ export default function RestaurantesPage() {
 
   return (
     <PainelShell titulo="Restaurantes" abas={ABAS_PLATAFORMA}>
-      <label className="mb-5 flex items-center gap-2 rounded-full bg-(--bg-elevado) px-4 py-3 ring-1 ring-(--borda) focus-within:ring-2 focus-within:ring-(--destaque)/70 lg:max-w-md">
+      <label className="mb-5 flex items-center gap-2 rounded-xl bg-(--bg-elevado) px-4 py-3 ring-1 ring-(--borda) focus-within:ring-2 focus-within:ring-(--principal-forte) lg:max-w-md">
         <MagnifyingGlassIcon size={18} className="text-(--texto-fraco)" aria-hidden />
         <input
           value={busca}
@@ -61,16 +61,16 @@ export default function RestaurantesPage() {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: Math.min(i * 0.04, 0.3), duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                className="overflow-hidden rounded-3xl bg-(--bg-elevado) ring-1 ring-(--borda)"
+                className="overflow-hidden rounded-2xl bg-(--bg-elevado) ring-1 ring-(--borda)"
               >
-                <div className="relative h-24 bg-(--mc-grafite) bg-[radial-gradient(circle_at_20%_20%,color-mix(in_srgb,var(--mc-turquesa)_35%,transparent),transparent_60%)]">
+                <div className="relative h-24 bg-(--mc-grafite)">
                   {restaurante.capaUrl && (
                     <Image src={restaurante.capaUrl} alt="" fill sizes="(max-width: 640px) 100vw, 380px" className="object-cover opacity-80" />
                   )}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
                   <motion.span
                     animate={{ opacity: restaurante.ativo ? 1 : 0.9 }}
-                    className={`absolute top-3 right-3 rounded-full px-2.5 py-0.5 text-[11px] font-semibold backdrop-blur ${
+                    className={`absolute top-3 right-3 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
                       restaurante.ativo ? "bg-(--sucesso) text-white" : "bg-(--perigo) text-white"
                     }`}
                   >
@@ -122,7 +122,7 @@ export default function RestaurantesPage() {
         <Link
           href="/plataforma/restaurantes/novo"
           aria-label="Novo restaurante"
-          className="grid size-14 place-items-center rounded-full gradiente-destaque text-(--sobre-destaque) sombra-destaque transition active:scale-90"
+          className="grid size-14 place-items-center rounded-full bg-(--destaque) text-(--sobre-destaque) shadow-(--elevacao-2) transition active:scale-90"
         >
           <PlusIcon size={26} weight="bold" aria-hidden />
         </Link>

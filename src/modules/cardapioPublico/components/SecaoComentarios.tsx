@@ -47,7 +47,7 @@ export const SecaoComentarios = forwardRef<HTMLElement, SecaoComentariosProps>(f
             maxLength={MAXIMO_CARACTERES}
             rows={2}
             placeholder={cliente.cliente ? `Comentar como ${cliente.cliente.nome.split(" ")[0]}` : "O que achou deste prato?"}
-            className="w-full resize-none rounded-2xl bg-white/6 px-4 py-3 text-[15px] ring-1 ring-white/10 outline-none placeholder:text-(--texto-fraco) focus:ring-2 focus:ring-(--destaque)/70"
+            className="w-full resize-none rounded-xl bg-white/6 px-4 py-3 text-[15px] ring-1 ring-white/10 outline-none placeholder:text-(--texto-fraco) focus:ring-2 focus:ring-(--principal-forte)"
           />
         </label>
         <motion.button
@@ -55,7 +55,7 @@ export const SecaoComentarios = forwardRef<HTMLElement, SecaoComentariosProps>(f
           whileTap={{ scale: 0.85 }}
           disabled={!texto.trim() || publicando}
           aria-label="Publicar comentário"
-          className="mb-1 grid size-11 shrink-0 place-items-center rounded-full gradiente-destaque text-(--sobre-destaque) disabled:opacity-40"
+          className="mb-1 grid size-11 shrink-0 place-items-center rounded-full bg-(--destaque) text-(--sobre-destaque) disabled:opacity-40"
         >
           {publicando ? <CircleNotchIcon size={18} className="animate-spin" aria-hidden /> : <PaperPlaneRightIcon size={18} weight="fill" aria-hidden />}
         </motion.button>
@@ -78,7 +78,7 @@ export const SecaoComentarios = forwardRef<HTMLElement, SecaoComentariosProps>(f
                 layout
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="rounded-2xl bg-white/5 px-4 py-3 ring-1 ring-white/8"
+                className="rounded-xl bg-(--superficie) px-4 py-3"
               >
                 <p className="text-sm">
                   <span className="font-semibold">{comentario.autor}</span>
@@ -96,7 +96,7 @@ export const SecaoComentarios = forwardRef<HTMLElement, SecaoComentariosProps>(f
           type="button"
           onClick={carregarMais}
           disabled={carregandoMais}
-          className="self-center rounded-full px-4 py-2 text-sm font-medium text-(--destaque) disabled:opacity-50"
+          className="self-center rounded-lg px-4 py-2 text-sm font-medium text-(--destaque) disabled:opacity-50"
         >
           {carregandoMais ? "Carregando…" : "Ver mais comentários"}
         </button>

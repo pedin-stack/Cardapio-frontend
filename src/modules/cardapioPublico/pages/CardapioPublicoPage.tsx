@@ -1,9 +1,8 @@
 /**
  * @description Cardápio público: cabeçalho com a logo e as redes do restaurante → hero (vídeo de fundo) → feed
  * vertical um-prato-por-tela, contínuo (as categorias em sequência, o chip acompanhando o prato na tela), com vídeo
- * HLS em janela, ou a lista com o vídeo no topo; aba Explorar (grade + busca),
- * curtidas como carrinho (com adicionais), identificação opcional do cliente para comentar e avaliar, rastreio de
- * tempo por item e a cor do restaurante.
+ * HLS em janela, ou a lista com o vídeo no topo; aba Explorar (grade + busca), curtidas como carrinho (com adicionais) que
+ * viram pedido de delivery, aba Pedidos, identificação opcional do cliente, rastreio de tempo por item e a cor do restaurante.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Head from "next/head";
@@ -17,20 +16,21 @@ import { calcularModosVideo } from "@/components/video/janelaVideos";
 
 import { variaveisDoTema } from "@/utils/cor";
 
-import { AbaCurtidos } from "../components/AbaCurtidos";
-import { AbaExplorar } from "../components/AbaExplorar";
 import { BarraNavegacao, type Aba } from "../components/BarraNavegacao";
 import { CabecalhoCardapio, type ModoCardapio } from "../components/CabecalhoCardapio";
 import { CardapioSkeleton } from "../components/CardapioSkeleton";
 import { ChipsCategorias } from "../components/ChipsCategorias";
+import { DeliverySheet } from "../components/DeliverySheet";
 import { DetalheItemSheet } from "../components/DetalheItemSheet";
 import { HeroRestaurante } from "../components/HeroRestaurante";
 import { IdentificacaoSheet } from "../components/IdentificacaoSheet";
 import { ItemFeedCard } from "../components/ItemFeedCard";
 import { ListaCardapio } from "../components/ListaCardapio";
+import { OverlaysAbas } from "../components/OverlaysAbas";
 import { useCardapioPublico } from "../hooks/useCardapioPublico";
 import { useCliente } from "../hooks/useCliente";
 import { useCurtidos } from "../hooks/useCurtidos";
+import { useDelivery } from "../hooks/useDelivery";
 import { useFeedCardapio } from "../hooks/useFeedCardapio";
 import { useRastreioVisualizacao } from "../hooks/useRastreioVisualizacao";
 import type { ItemPublico } from "../types/cardapioPublico";
@@ -47,7 +47,8 @@ export default function CardapioPublicoPage() {
   const slug = typeof router.query.slug === "string" ? router.query.slug : undefined;
   const itemDoLink = typeof router.query.item === "string" ? router.query.item : undefined;
   const { cardapio, loading, indisponivel, erro, refetch } = useCardapioPublico(slug);
-  const { curtidos, alternar, isCurtido, quantidade, escolhas, adicionais, definirQuantidade, escolher, alternarAdicional } = useCurtidos(slug);
+  const curtidosCardapio = useCurtidos(slug);
+  const { curtidos, alternar, isCurtido, escolhas, adicionais, escolher, alternarAdicional } = curtidosCardapio;
   const cliente = useCliente(slug);
 
   const [indiceAtivo, setIndiceAtivo] = useState(INDICE_HERO);
@@ -56,6 +57,8 @@ export default function CardapioPublicoPage() {
   const [detalhe, setDetalhe] = useState<ItemPublico | null>(null);
   const [focarComentarios, setFocarComentarios] = useState(false);
   const [mudo, setMudo] = useState(true);
+  const irParaPedidos = useCallback(() => setAba("pedidos"), []);
+  const delivery = useDelivery({ slug, cliente, curtidos: curtidosCardapio, onIrParaPedidos: irParaPedidos });
 
   const feed = useRef<HTMLElement>(null);
   const secoes = useRef(new Map<number, HTMLElement>());
@@ -166,8 +169,8 @@ export default function CardapioPublicoPage() {
         {cardapio.restaurante.descricao && <meta name="description" content={cardapio.restaurante.descricao} />}
       </Head>
 
-      <div className="min-h-svh bg-[radial-gradient(circle_at_50%_0%,color-mix(in_srgb,var(--destaque)_12%,transparent),transparent_60%)]">
-        <div className="relative mx-auto max-w-[480px] md:shadow-[0_0_120px_-20px_color-mix(in_srgb,var(--destaque)_25%,transparent)]">
+      <div className="min-h-svh">
+        <div className="relative mx-auto max-w-[480px] md:border-x md:border-(--borda)">
           {/* Cabeçalho e, logo abaixo dele, a barra de categorias do feed (a lista tem a própria, que gruda ao rolar). */}
           <div className="pointer-events-none fixed inset-x-0 top-0 z-20 mx-auto max-w-[480px]">
             <CabecalhoCardapio restaurante={cardapio.restaurante} modo={modo} onAlternarModo={() => setModo((m) => (m === "feed" ? "lista" : "feed"))} />
@@ -241,26 +244,30 @@ export default function CardapioPublicoPage() {
             )}
           </AnimatePresence>
 
-          <AnimatePresence>
-            {aba === "explorar" && (
-              <AbaExplorar key="explorar" itens={cardapio.itens} categorias={cardapio.categorias} onAbrir={(item) => abrirDetalhe(item)} />
-            )}
-            {aba === "curtidos" && (
-              <AbaCurtidos
-                key="curtidos"
-                itens={itensCurtidos}
-                quantidade={quantidade}
-                escolhas={escolhas}
-                adicionais={adicionais}
-                onDefinirQuantidade={definirQuantidade}
-                onRemover={(id) => alternar(id)}
-                onAbrir={(item) => abrirDetalhe(item)}
-                onVoltarAoCardapio={() => setAba("cardapio")}
-              />
-            )}
-          </AnimatePresence>
+          <OverlaysAbas
+            aba={aba}
+            cardapio={cardapio}
+            curtidos={curtidosCardapio}
+            itensCurtidos={itensCurtidos}
+            delivery={delivery}
+            onAbrirItem={(item) => abrirDetalhe(item)}
+            onVoltarAoCardapio={() => setAba("cardapio")}
+          />
 
-          <BarraNavegacao aba={aba} totalCurtidos={itensCurtidos.length} onTrocar={setAba} />
+          <BarraNavegacao aba={aba} totalCurtidos={itensCurtidos.length} totalNaoLidas={delivery.pedidos.naoLidas} onTrocar={setAba} />
+
+          {/* Antes do detalhe: "Escolher" uma opção abre o prato por cima da folha do pedido. */}
+          <DeliverySheet
+            isOpen={delivery.isSheetAberto}
+            restaurante={cardapio.restaurante}
+            itens={itensCurtidos}
+            curtidos={curtidosCardapio}
+            cliente={cliente}
+            isEnviando={delivery.criar.enviando}
+            onEnviar={delivery.criar.enviar}
+            onAbrirItem={(item) => abrirDetalhe(item)}
+            onClose={() => !detalhe && delivery.setSheetAberto(false)}
+          />
 
           <DetalheItemSheet
             item={detalheAtual}

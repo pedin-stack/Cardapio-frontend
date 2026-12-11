@@ -4,7 +4,6 @@
 import {
   ChatCircleDotsIcon,
   ClockIcon,
-  DeviceMobileIcon,
   FireIcon,
   GridFourIcon,
   HeartBreakIcon,
@@ -16,11 +15,9 @@ import {
   PaletteIcon,
   PlayCircleIcon,
   PlusCircleIcon,
-  QrCodeIcon,
   ShareFatIcon,
   SlidersHorizontalIcon,
   StarIcon,
-  StorefrontIcon,
   TagIcon,
   VideoCameraIcon,
   WhatsappLogoIcon,
@@ -72,7 +69,7 @@ export const METRICAS: Recurso[] = [
 ];
 
 export const MARCA: Recurso[] = [
-  { Icone: PaletteIcon, titulo: "Sua cor", texto: "Botões, destaques e gradientes do cardápio com a cor do restaurante." },
+  { Icone: PaletteIcon, titulo: "Sua cor", texto: "Botões e destaques do cardápio com a cor do restaurante." },
   { Icone: ImageIcon, titulo: "Seu logo", texto: "No cabeçalho do cardápio, do primeiro ao último prato." },
   { Icone: VideoCameraIcon, titulo: "Vídeo na capa", texto: "O ambiente da casa rodando na abertura, antes do primeiro prato." },
   { Icone: WhatsappLogoIcon, titulo: "WhatsApp e Instagram", texto: "Atalhos para o cliente falar com você e seguir a casa." },
@@ -85,10 +82,10 @@ export const PAINEL: Recurso[] = [
   { Icone: ChatCircleDotsIcon, titulo: "Moderação", texto: "Leia os comentários de cada prato e apague o que não cabe." },
 ];
 
-export const PASSOS: Recurso[] = [
-  { Icone: StorefrontIcon, titulo: "Cadastramos seu restaurante", texto: "Com endereço próprio e o acesso do gestor ao painel." },
-  { Icone: DeviceMobileIcon, titulo: "Você monta o cardápio", texto: "Pelo celular: fotos, vídeos, preços, categorias e a cara da sua marca." },
-  { Icone: QrCodeIcon, titulo: "O cliente abre e pede", texto: "Pelo link ou pelo QR na mesa, sem baixar nada." },
+export const PASSOS: Omit<Recurso, "Icone">[] = [
+  { titulo: "Cadastramos seu restaurante", texto: "Com endereço próprio e o acesso do gestor ao painel." },
+  { titulo: "Você monta o cardápio", texto: "Pelo celular: fotos, vídeos, preços, categorias e a cara da sua marca." },
+  { titulo: "O cliente abre e pede", texto: "Pelo link ou pelo QR na mesa, sem baixar nada." },
 ];
 
 // Exemplo ilustrativo: picos no almoço e no jantar, mais fortes de sexta a domingo.
