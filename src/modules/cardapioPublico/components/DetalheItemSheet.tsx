@@ -15,7 +15,7 @@ import { EscolhaEstrelas, MediaEstrelas } from "./Estrelas";
 import { SecaoComentarios } from "./SecaoComentarios";
 import { useAvaliarItem } from "../hooks/useAvaliarItem";
 import type { ClienteCardapio } from "../hooks/useCliente";
-import { precoUnitario } from "../hooks/useCurtidos";
+import { precoUnitario } from "../utils/pedidoPayload";
 import type { ItemPublico } from "../types/cardapioPublico";
 
 type DetalheItemSheetProps = {

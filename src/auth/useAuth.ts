@@ -71,5 +71,10 @@ export function useAuth() {
 
 /** Destino inicial por perfil: permissão, não nome de perfil (blueprint regra 3). */
 export function rotaInicial(usuario: UsuarioSessao): string {
-  return usuario.permissoes.includes("CORE_RESTAURANTE_VISUALIZAR_TODOS") ? "/plataforma" : "/painel";
+  const { permissoes } = usuario;
+  if (permissoes.includes("CORE_RESTAURANTE_VISUALIZAR_TODOS")) return "/plataforma";
+  if (permissoes.includes("CARDAPIO_ITEM_VISUALIZAR_PROPRIOS")) return "/painel";
+  if (permissoes.includes("CARDAPIO_PEDIDO_VISUALIZAR_PROPRIOS")) return "/painel/pedidos";
+  if (permissoes.includes("CARDAPIO_ENTREGA_VISUALIZAR_PROPRIAS")) return "/painel/entregas";
+  return "/painel";
 }

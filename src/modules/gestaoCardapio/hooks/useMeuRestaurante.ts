@@ -1,12 +1,12 @@
 /**
- * @description O restaurante do gestor e o salvar da aparência.
+ * @description O restaurante do gestor e os salvar da aparência e do delivery.
  */
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 
 import { mensagemSeguraDeErro } from "@/api/mensagemErro";
 
-import { atualizarAparencia, buscarMeuRestaurante } from "../services/meuRestauranteService";
+import { atualizarAparencia, atualizarDelivery, buscarMeuRestaurante } from "../services/meuRestauranteService";
 
 const CHAVE_MEU_RESTAURANTE = ["meu-restaurante"] as const;
 
@@ -32,11 +32,22 @@ export function useMeuRestaurante() {
     onError: (erro) => toast.error(mensagemSeguraDeErro(erro, "Não foi possível salvar a aparência.")),
   });
 
+  const salvarDelivery = useMutation({
+    mutationFn: atualizarDelivery,
+    onSuccess: (restaurante) => {
+      queryClient.setQueryData(CHAVE_MEU_RESTAURANTE, restaurante);
+      toast.success("Delivery salvo.");
+    },
+    onError: (erro) => toast.error(mensagemSeguraDeErro(erro, "Não foi possível salvar o delivery.")),
+  });
+
   return {
     restaurante: query.data,
     erro: query.error ? mensagemSeguraDeErro(query.error, "Não foi possível carregar o restaurante.") : null,
     refetch: query.refetch,
     salvando: salvar.isPending,
     salvar: salvar.mutate,
+    salvandoDelivery: salvarDelivery.isPending,
+    salvarDelivery: salvarDelivery.mutate,
   };
 }

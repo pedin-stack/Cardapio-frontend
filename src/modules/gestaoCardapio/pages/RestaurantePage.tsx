@@ -16,6 +16,8 @@ import { ErrorState, LoadingState } from "@/components/UIStates";
 import { mascararTelefone, soDigitos } from "@/utils/mascaras";
 
 import { CampoVideo } from "../components/CampoVideo";
+import { CartaoDelivery } from "../components/CartaoDelivery";
+import { CartaoEquipe } from "../components/CartaoEquipe";
 import { useMeuRestaurante } from "../hooks/useMeuRestaurante";
 import { ABAS_GESTAO } from "../navegacao";
 import type { ItemCardapioForm } from "../schemas/itemCardapio.schema";
@@ -57,7 +59,7 @@ function paraPayload(form: FormAparencia): AparenciaPayload {
 const mesmoPayload = (a: FormAparencia, b: FormAparencia) => JSON.stringify(paraPayload(a)) === JSON.stringify(paraPayload(b));
 
 export default function RestaurantePage() {
-  const { restaurante: salvo, erro, refetch, salvando, salvar } = useMeuRestaurante();
+  const { restaurante: salvo, erro, refetch, salvando, salvar, salvandoDelivery, salvarDelivery } = useMeuRestaurante();
   const [form, setForm] = useState<FormAparencia | null>(null);
   const [enviando, setEnviando] = useState(0);
 
@@ -168,6 +170,11 @@ export default function RestaurantePage() {
           </Botao>
         </div>
       </motion.section>
+
+      <div className="mt-6 flex flex-col gap-6">
+        <CartaoDelivery restaurante={salvo} isSalvando={salvandoDelivery} onSalvar={salvarDelivery} />
+        <CartaoEquipe />
+      </div>
     </PainelShell>
   );
 }

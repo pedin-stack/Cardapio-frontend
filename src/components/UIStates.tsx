@@ -42,6 +42,24 @@ export function ErrorState({ mensagem, onRetry }: ErrorStateProps) {
   );
 }
 
+type AvisoErroProps = {
+  mensagem: string;
+  onRetry: () => void;
+  className?: string;
+};
+
+/** Erro de uma atualização com dados ainda na tela: avisa sem trocar a lista pelo `ErrorState`. */
+export function AvisoErro({ mensagem, onRetry, className = "" }: AvisoErroProps) {
+  return (
+    <p role="status" className={`flex flex-wrap items-center gap-x-2 text-xs text-(--texto-fraco) ${className}`}>
+      {mensagem}
+      <button type="button" onClick={onRetry} className="font-semibold text-(--texto-suave) underline underline-offset-2">
+        Tentar de novo
+      </button>
+    </p>
+  );
+}
+
 type EmptyStateProps = {
   titulo: string;
   descricao?: string;

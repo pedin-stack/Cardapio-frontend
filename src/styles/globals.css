@@ -137,6 +137,14 @@ body {
   border: 1px solid var(--borda-forte);
 }
 
+/* Pin do mapa de endereço (Leaflet `divIcon`): ponto na cor de destaque, sem os PNGs da lib. */
+@utility pin-mapa {
+  background: var(--destaque);
+  border: 3px solid var(--bg-elevado);
+  border-radius: 9999px;
+  box-shadow: var(--elevacao-1);
+}
+
 @utility sem-scrollbar {
   scrollbar-width: none;
   &::-webkit-scrollbar {

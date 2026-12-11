@@ -24,6 +24,11 @@ export const PERMISSOES = [
   "CARDAPIO_ITEM_APAGAR",
   // CARDAPIO: métricas
   "CARDAPIO_METRICA_VISUALIZAR_PROPRIAS",
+  // CARDAPIO: delivery (pedidos do restaurante e entregas do entregador)
+  "CARDAPIO_PEDIDO_VISUALIZAR_PROPRIOS",
+  "CARDAPIO_PEDIDO_ATUALIZAR",
+  "CARDAPIO_ENTREGA_VISUALIZAR_PROPRIAS",
+  "CARDAPIO_ENTREGA_ATUALIZAR",
 ] as const;
 
 export type Permissao = (typeof PERMISSOES)[number];

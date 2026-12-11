@@ -4,13 +4,16 @@
  */
 import Image from "next/image";
 import { AnimatePresence, motion, type PanInfo } from "framer-motion";
-import { ForkKnifeIcon, HeartBreakIcon, MinusIcon, PlusIcon, XIcon } from "@phosphor-icons/react";
+import { ForkKnifeIcon, HeartBreakIcon, MinusIcon, MopedIcon, PlusIcon, XIcon } from "@phosphor-icons/react";
 
+import { Botao } from "@/components/Botao";
 import { EmptyState } from "@/components/UIStates";
 import { formatarMoeda } from "@/utils/formatarMoeda";
 
-import { QUANTIDADE_MAXIMA, precoUnitario } from "../hooks/useCurtidos";
+import { QUANTIDADE_MAXIMA } from "../hooks/useCurtidos";
+import { precoUnitario } from "../utils/pedidoPayload";
 import type { ItemPublico } from "../types/cardapioPublico";
+import { calcularSubtotal } from "../utils/pedidoPayload";
 
 type AbaCurtidosProps = {
   itens: ItemPublico[];
@@ -21,10 +24,24 @@ type AbaCurtidosProps = {
   onRemover: (itemId: string) => void;
   onAbrir: (item: ItemPublico) => void;
   onVoltarAoCardapio: () => void;
+  /** O restaurante aceita pedidos de delivery agora. */
+  isDeliveryAtivo: boolean;
+  onDelivery: () => void;
 };
 
-export function AbaCurtidos({ itens, quantidade, escolhas, adicionais, onDefinirQuantidade, onRemover, onAbrir, onVoltarAoCardapio }: AbaCurtidosProps) {
-  const total = itens.reduce((soma, item) => soma + precoUnitario(item, adicionais(item.id)) * quantidade(item.id), 0);
+export function AbaCurtidos({
+  itens,
+  quantidade,
+  escolhas,
+  adicionais,
+  onDefinirQuantidade,
+  onRemover,
+  onAbrir,
+  onVoltarAoCardapio,
+  isDeliveryAtivo,
+  onDelivery,
+}: AbaCurtidosProps) {
+  const total = calcularSubtotal(itens, quantidade, adicionais);
   const unidades = itens.reduce((soma, item) => soma + quantidade(item.id), 0);
 
   return (
@@ -58,7 +75,7 @@ export function AbaCurtidos({ itens, quantidade, escolhas, adicionais, onDefinir
         />
       ) : (
         <>
-          <ul className="sem-scrollbar flex-1 space-y-3 overflow-y-auto px-4 pb-48">
+          <ul className="sem-scrollbar flex-1 space-y-3 overflow-y-auto px-4 pb-64">
             <AnimatePresence initial={false}>
               {itens.map((item, i) => (
                 <CurtidoLinha
@@ -88,6 +105,11 @@ export function AbaCurtidos({ itens, quantidade, escolhas, adicionais, onDefinir
                 {formatarMoeda(total)}
               </motion.span>
             </div>
+            {isDeliveryAtivo && (
+              <Botao icone={<MopedIcon size={18} weight="bold" aria-hidden />} onClick={onDelivery} className="mt-3 w-full py-3">
+                Pedir delivery
+              </Botao>
+            )}
           </motion.div>
         </>
       )}

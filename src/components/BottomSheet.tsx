@@ -19,20 +19,25 @@ export function BottomSheet({ isOpen, onClose, titulo, tituloOculto, children }:
   const tituloId = useId();
   const fechar = useRef<HTMLButtonElement>(null);
   const controles = useDragControls();
+  // A página re-renderiza (polling) e passa um `onClose` novo: no ref, o efeito não reinicia nem rouba o foco.
+  const aoFechar = useRef(onClose);
+  useEffect(() => {
+    aoFechar.current = onClose;
+  });
 
   useEffect(() => {
     if (!isOpen) return;
     const anterior = document.activeElement as HTMLElement | null;
     fechar.current?.focus();
     const handleTeclar = (evento: KeyboardEvent) => {
-      if (evento.key === "Escape") onClose();
+      if (evento.key === "Escape") aoFechar.current();
     };
     document.addEventListener("keydown", handleTeclar);
     return () => {
       document.removeEventListener("keydown", handleTeclar);
       anterior?.focus?.();
     };
-  }, [isOpen, onClose]);
+  }, [isOpen]);
 
   const handleSoltar = (_: unknown, info: PanInfo) => {
     if (info.offset.y > 120 || info.velocity.y > 600) onClose();

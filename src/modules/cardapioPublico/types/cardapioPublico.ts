@@ -1,6 +1,8 @@
 /**
  * @description Espelho de `CardapioPublicoResponseDTO` e filhos (backend: modules/cardapio/publico).
  */
+import type { FormaPagamento, ItemPedido, MensagemPedido, StatusPedido } from "@/types/pedidos";
+
 export type RestaurantePublico = {
   id: string;
   nome: string;
@@ -19,6 +21,10 @@ export type RestaurantePublico = {
   whatsapp?: string;
   /** Usuário, sem o @. */
   instagram?: string;
+  /** Aceita pedidos de delivery agora. */
+  deliveryAtivo: boolean;
+  /** Taxa de entrega em reais (0 = grátis). */
+  taxaEntrega: number;
 };
 
 /** Adicional pago que o cliente soma ao item (`AdicionalResponseDTO` sem os itens). */
@@ -92,4 +98,64 @@ export type Comentario = {
   autor: string;
   texto: string;
   criadoEm: string;
+};
+
+/** Item do pedido de delivery: as escolhas e adicionais vêm da aba Curtidos. */
+export type ItemPedidoPayload = {
+  itemId: string;
+  quantidade: number;
+  escolhas: Record<string, string> | null;
+  adicionalIds: string[] | null;
+};
+
+/** `PedidoRequest` do contrato §1.1 (C1): telefone só com dígitos. */
+export type PedidoPayload = {
+  itens: ItemPedidoPayload[];
+  nome: string;
+  telefone: string;
+  email: string | null;
+  endereco: string;
+  bairro: string;
+  complemento: string | null;
+  latitude: number;
+  longitude: number;
+  formaPagamento: FormaPagamento;
+  trocoPara: number | null;
+  observacao: string | null;
+};
+
+/** Resposta de C1: o `token` é a chave do cliente para acompanhar este pedido. */
+export type PedidoCriado = {
+  id: string;
+  numero: number;
+  token: string;
+  total: number;
+};
+
+/** `PedidoCliente` (C2): o que o cliente vê do pedido, sem contato nem coordenadas. */
+export type PedidoCliente = {
+  id: string;
+  numero: number;
+  status: StatusPedido;
+  criadoEm: string;
+  restauranteNome: string;
+  itens: ItemPedido[];
+  subtotal: number;
+  taxaEntrega: number;
+  total: number;
+  formaPagamento: FormaPagamento;
+  trocoPara: number | null;
+  endereco: string;
+  bairro: string;
+  complemento: string | null;
+  /** Ordem cronológica. */
+  mensagens: MensagemPedido[];
+};
+
+/** Corpo de C3: a inscrição do navegador no push, ligada aos tokens dos pedidos. */
+export type InscricaoPush = {
+  tokens: string[];
+  endpoint: string;
+  p256dh: string;
+  auth: string;
 };

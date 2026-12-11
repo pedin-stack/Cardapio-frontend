@@ -1,24 +1,31 @@
 /**
- * @description Barra inferior em vidro: Cardápio | Explorar | Curtidos (com contador que "pula" a cada curtida).
- * Com três abas, o rótulo aparece só na ativa (as outras ficam só com o ícone) para caber no celular.
+ * @description Barra inferior em vidro: Cardápio | Explorar | Curtidos | Pedidos (com contadores que "pulam" a cada curtida e a cada mensagem nova).
+ * Com quatro abas, o rótulo aparece só na ativa (as outras ficam só com o ícone) para caber no celular.
  */
 import { AnimatePresence, motion } from "framer-motion";
-import { ForkKnifeIcon, HeartIcon, MagnifyingGlassIcon } from "@phosphor-icons/react";
+import { ForkKnifeIcon, HeartIcon, MagnifyingGlassIcon, PaperPlaneTiltIcon } from "@phosphor-icons/react";
 
-export type Aba = "cardapio" | "explorar" | "curtidos";
+export type Aba = "cardapio" | "explorar" | "curtidos" | "pedidos";
 
 type BarraNavegacaoProps = {
   aba: Aba;
   totalCurtidos: number;
+  /** Pedidos com mensagem que o cliente ainda não leu. */
+  totalNaoLidas: number;
   onTrocar: (aba: Aba) => void;
 };
 
-export function BarraNavegacao({ aba, totalCurtidos, onTrocar }: BarraNavegacaoProps) {
+export function BarraNavegacao({ aba, totalCurtidos, totalNaoLidas, onTrocar }: BarraNavegacaoProps) {
   const abas = [
     { id: "cardapio" as const, rotulo: "Cardápio", Icone: ForkKnifeIcon },
     { id: "explorar" as const, rotulo: "Explorar", Icone: MagnifyingGlassIcon },
     { id: "curtidos" as const, rotulo: "Curtidos", Icone: HeartIcon },
+    { id: "pedidos" as const, rotulo: "Pedidos", Icone: PaperPlaneTiltIcon },
   ];
+  const contadores: Partial<Record<Aba, { total: number; rotuloAria: string }>> = {
+    curtidos: { total: totalCurtidos, rotuloAria: `${totalCurtidos} curtidos` },
+    pedidos: { total: totalNaoLidas, rotuloAria: `${totalNaoLidas} com mensagem nova` },
+  };
 
   return (
     <motion.nav
@@ -30,13 +37,14 @@ export function BarraNavegacao({ aba, totalCurtidos, onTrocar }: BarraNavegacaoP
     >
       {abas.map(({ id, rotulo, Icone }) => {
         const ativa = aba === id;
+        const contador = contadores[id];
         return (
           <button
             key={id}
             type="button"
             onClick={() => onTrocar(id)}
             aria-current={ativa ? "page" : undefined}
-            aria-label={id === "curtidos" && totalCurtidos > 0 ? `${rotulo} (${totalCurtidos})` : rotulo}
+            aria-label={contador && contador.total > 0 ? `${rotulo} (${contador.total})` : rotulo}
             className={`relative flex items-center justify-center gap-2 rounded-full py-3 text-sm font-semibold transition-[color,flex-grow] duration-300 ${ativa ? "flex-[1.6] text-white" : "flex-1 text-white/60"}`}
           >
             {ativa && (
@@ -61,17 +69,17 @@ export function BarraNavegacao({ aba, totalCurtidos, onTrocar }: BarraNavegacaoP
                 </motion.span>
               )}
             </AnimatePresence>
-            {id === "curtidos" && totalCurtidos > 0 && (
+            {contador && contador.total > 0 && (
               <AnimatePresence mode="popLayout">
                 <motion.span
-                  key={totalCurtidos}
+                  key={contador.total}
                   initial={{ scale: 0.2, y: -8 }}
                   animate={{ scale: 1, y: 0 }}
                   transition={{ type: "spring", stiffness: 600, damping: 15 }}
                   className="relative grid min-w-5 place-items-center rounded-full bg-(--destaque) px-1.5 text-[11px] leading-5 font-bold text-(--sobre-destaque)"
-                  aria-label={`${totalCurtidos} curtidos`}
+                  aria-label={contador.rotuloAria}
                 >
-                  {totalCurtidos}
+                  {contador.total}
                 </motion.span>
               </AnimatePresence>
             )}

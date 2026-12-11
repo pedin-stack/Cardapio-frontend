@@ -12,11 +12,14 @@ import { SignOutIcon, type Icon } from "@phosphor-icons/react";
 
 import { useAuth } from "@/auth/useAuth";
 import { Logo } from "@/components/Logo";
+import type { Permissao } from "@/types/permissoes";
 
 export type AbaPainel = {
   href: string;
   rotulo: string;
   Icone: Icon;
+  /** Sem a permissão a aba some; ausente = sempre visível. */
+  permissao?: Permissao;
 };
 
 type PainelShellProps = {
@@ -27,9 +30,11 @@ type PainelShellProps = {
   children: ReactNode;
 };
 
-export function PainelShell({ titulo, subtitulo, abas, acoes, children }: PainelShellProps) {
+export function PainelShell({ titulo, subtitulo, abas: todasAbas, acoes, children }: PainelShellProps) {
   const router = useRouter();
-  const { usuario, logout } = useAuth();
+  const { usuario, logout, hasPermission } = useAuth();
+  const abas = todasAbas.filter((aba) => !aba.permissao || hasPermission(aba.permissao));
+  // Com `/painel` e `/painel/pedidos` juntos vale o prefixo mais longo.
   const abaAtiva = abas
     .filter((aba) => router.pathname === aba.href || router.pathname.startsWith(`${aba.href}/`))
     .sort((a, b) => b.href.length - a.href.length)[0];
@@ -85,7 +90,8 @@ export function PainelShell({ titulo, subtitulo, abas, acoes, children }: Painel
                 key={aba.href}
                 href={aba.href}
                 aria-current={ativa ? "page" : undefined}
-                className={`relative flex flex-1 flex-col items-center gap-0.5 rounded-xl py-2 text-[11px] font-semibold transition-colors lg:flex-none lg:flex-row lg:gap-3 lg:px-3 lg:py-2.5 lg:text-sm ${ativa ? "text-(--texto)" : "text-(--texto-suave) lg:hover:text-(--texto)"}`}
+                aria-label={aba.rotulo}
+                className={`relative flex items-center justify-center gap-0.5 rounded-xl py-2 text-[11px] font-semibold transition-[color,flex-grow] lg:flex-none lg:justify-start lg:gap-3 lg:px-3 lg:py-2.5 lg:text-sm ${ativa ? "flex-[1.6] flex-col text-(--texto) lg:flex-row" : "flex-1 flex-col text-(--texto-suave) lg:flex-row lg:hover:text-(--texto)"}`}
               >
                 {ativa && (
                   <motion.span
@@ -95,7 +101,7 @@ export function PainelShell({ titulo, subtitulo, abas, acoes, children }: Painel
                   />
                 )}
                 <aba.Icone size={20} weight={ativa ? "fill" : "regular"} className="relative" aria-hidden />
-                <span className="relative">{aba.rotulo}</span>
+                <span className={`relative ${ativa ? "" : "sr-only lg:not-sr-only"}`}>{aba.rotulo}</span>
               </Link>
             );
           })}

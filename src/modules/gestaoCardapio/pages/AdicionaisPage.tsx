@@ -16,7 +16,7 @@ import { PainelShell } from "@/components/PainelShell";
 import { Paginacao } from "@/components/Paginacao";
 import { EmptyState, ErrorState, LoadingState } from "@/components/UIStates";
 import { normalizar } from "@/utils/texto";
-import { formatarMoeda } from "@/utils/formatarMoeda";
+import { formatarMoeda, lerValorEmReais } from "@/utils/formatarMoeda";
 
 import { useAdicionaisPagina, useAdicionalAcoes } from "../hooks/useAdicionais";
 import { useItensCardapio } from "../hooks/useItensCardapio";
@@ -130,12 +130,6 @@ export default function AdicionaisPage() {
 
 type Erros = { nome?: string; valor?: string };
 
-/** "5,50" ou "5.50" → 5.5; NaN se não for um valor válido com até 2 casas. */
-function lerValor(texto: string): number {
-  const limpo = texto.trim().replace(/\s|R\$/g, "").replace(",", ".");
-  return /^\d{1,8}(\.\d{1,2})?$/.test(limpo) ? Number(limpo) : Number.NaN;
-}
-
 function FormularioAdicional({ adicional, onClose }: { adicional: Adicional | "novo" | null; onClose: () => void }) {
   const { salvar } = useAdicionalAcoes();
   const { itens, loading } = useItensCardapio();
@@ -173,7 +167,7 @@ function FormularioAdicional({ adicional, onClose }: { adicional: Adicional | "n
 
   const enviar = async (evento: FormEvent) => {
     evento.preventDefault();
-    const numero = lerValor(valor);
+    const numero = lerValorEmReais(valor);
     // Espelha o AdicionalRequestDTO: nome até 60, valor ≥ 0 com até 2 casas.
     const novos: Erros = {
       nome: nome.trim() ? undefined : "O nome do adicional é obrigatório.",
